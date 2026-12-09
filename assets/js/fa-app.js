@@ -802,8 +802,13 @@
     cols.forEach((c, l) => { const off = (H - c.length * ROWH) / 2; c.forEach((i, j) => { X[i] = xs[l]; Y[i] = off + j * ROWH + 7; }); });
     const wOf = (n) => (n.id.startsWith("@") ? PW : BW);
     const uid = "bg" + (++bagUid);
-    let ci = 0;
-    const COL = []; cols.flat().forEach((i) => { COL[i] = nodes[i].id.startsWith("!") ? "#8a8f98" : BAG_PAL[ci++ % BAG_PAL.length]; });
+    const COL = [], used = new Set();
+    nodes.forEach((n, i) => {
+      const t = n.id.startsWith("!") ? null : n.id.startsWith("@") ? "proses" : IT[n.id] ? jenisOf(IT[n.id]) : null;
+      if (t) used.add(t);
+      if (IT[n.id] && k && IT[n.id].k !== k) used.add("ext");
+      COL[i] = t ? JENIS[t].c : "#8a8f98";
+    });
     const marks = {};
     let edges = "", boxes = "", defs = "";
     E.forEach(([a, b], e) => {
@@ -831,11 +836,38 @@
       const ln = wrap(it.n, 22);
       boxes += `<g class="bg-node${ext ? " bg-ext" : ""}${foc ? " bg-focus" : ""}" data-n="${i}" tabindex="0" role="button" data-item="${id}" aria-label="${esc(it.n)}"><rect x="${x0}" y="${y0}" width="${BW}" height="${BH}" rx="7" style="fill:${ext ? `color-mix(in srgb, ${COL[i]} 7%, var(--surface))` : tint(COL[i])};stroke:${COL[i]}"/>${ext ? "" : `<rect class="bg-bar" x="${x0}" y="${y0}" width="5" height="${BH}" rx="2" style="fill:${COL[i]}"/>`}${ln.map((t, j) => `<text class="bg-name" x="${x0 + 12}" y="${y0 + 17 + j * 14 - (ln.length === 1 ? 0 : 3)}">${esc(t)}</text>`).join("")}<text class="bg-hs" x="${x0 + 12}" y="${y0 + BH - 7}" style="fill:${COL[i]}">${esc(it.hs)}</text></g>`;
     });
+    lastBagTypes = used;
     return `<svg class="bg-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${k ? "Bagan klaster " + esc(CL[k].name) : "Bagan asal-usul " + esc((IT[focus] || {}).n || "")}"><defs>${defs}</defs><g class="bg-edges">${edges}</g>${boxes}</svg>`;
   }
   /* sorotan arah saat kursor di atas kotak bagan */
-  let bagUid = 0;
-  const BAG_PAL = ["#7c3aed", "#2563eb", "#0d9488", "#d97706", "#dc2626", "#059669", "#c026d3", "#0891b2", "#ea580c", "#4f46e5", "#65a30d", "#db2777", "#b45309", "#0284c7"];
+  let bagUid = 0, lastBagTypes = new Set();
+  /* warna bagan per jenis barang (dibaca dari kode HS), bukan per kotak */
+  const JENIS = {
+    bahan: { c: "#8b5e34", n: "Bahan baku & reduktor", d: "bijih, kokas, kapur, skrap" },
+    besi: { c: "#ea580c", n: "Besi kasar 72.01", d: "besi pig, besi cermin, NPI kadar rendah" },
+    fero: { c: "#2563eb", n: "Paduan fero 72.02", d: "FeMn, FeSi, FeCr, FeNi, dst." },
+    logam: { c: "#0d9488", n: "Logam & senyawa non-besi", d: "Bab 28, 36, 75, 81" },
+    samping: { c: "#65a30d", n: "Terak & produk samping", d: "26.18–26.19, mikrosilika" },
+    baja: { c: "#7c3aed", n: "Baja hilir 72.06–72.29", d: "billet, slab, ingot" },
+    proses: { c: "#64748b", n: "Proses", d: "kotak lonjong bergaris putus" }
+  };
+  function jenisOf(it) {
+    const h = it.hs.replace(/\D/g, "").slice(0, 4);
+    if (it.k === "bahan") return "bahan";
+    if (h === "7201") return "besi";
+    if (h === "7202") return "fero";
+    if (h >= "7206" && h <= "7229") return "baja";
+    if (/^26(18|19|20|21)/.test(h) || it.id === "mikrosilika") return "samping";
+    return "logam";
+  }
+  function bagLegend(types = lastBagTypes) {
+    const sw = (c, st = "") => `<i style="background:color-mix(in srgb, ${c} 14%, var(--surface));border-color:${c};${st}"></i>`;
+    const items = Object.entries(JENIS).filter(([t]) => types.has(t)).map(([t, j]) =>
+      `<span title="${esc(j.d)}">${sw(j.c, t === "proses" ? "border-style:dashed;border-radius:8px" : "border-left-width:5px")}${esc(j.n)}</span>`);
+    if (types.has("ext")) items.push(`<span>${sw("#8a8f98", "border-style:dotted")}Bahan dari klaster lain (warna tetap sesuai jenisnya)</span>`);
+    items.push(`<span><i style="background:linear-gradient(90deg,${JENIS.bahan.c},${JENIS.fero.c});border:0;height:4px;align-self:center"></i>Garis: warna jenis asal → jenis tujuan</span>`);
+    return `<div class="bb-legend" aria-label="Keterangan warna bagan">${items.join("")}</div>`;
+  }
   const HINT0 = "Arahkan kursor (atau tekan Tab) ke sebuah kotak: jalur asal (hulu) dan hasilnya (hilir) menyala, dan garisnya bergerak searah alur.";
   const bagHint = () => `<p class="bg-hint small no-term" aria-live="polite">${HINT0}</p>`;
   function bagHL(svg, n) {
@@ -878,10 +910,11 @@
     const c = CL[k];
     const list = Object.values(IT).filter((it) => it.k === k);
     const box = $("#cluBagan");
+    const svg = drawBagan(k);
     box.innerHTML = `<div class="bb-bagan-head"><h2 class="h-sec" id="bagan-${k}">${esc(c.name)}</h2><span class="clu-pos">${esc(c.pos)}</span></div>
       <p>${esc(c.desc)}</p>
-      <div class="bb-legend"><span><i style="background:linear-gradient(90deg,#ede4fd,#dbe7fd,#d5f0ec);border-color:#7c3aed"></i>Produk klaster ini (tiap kotak berwarna sendiri)</span><span><i style="background:var(--surface);border-color:#2563eb;border-style:dotted"></i>Bahan dari klaster lain</span><span><i style="background:linear-gradient(90deg,#fde7c8,#cdeef5,#f8d3e4);border-color:#d97706;border-style:dashed;border-radius:8px"></i>Proses</span><span><i style="background:linear-gradient(90deg,#7b3fa0,#a8741a);border:0;height:4px;align-self:center"></i>Garis: warna asal → warna tujuan</span></div>
-      ${bagHint()}<div class="bb-bagan" style="color:var(--ink)">${drawBagan(k)}</div>
+      ${bagLegend()}
+      ${bagHint()}<div class="bb-bagan" style="color:var(--ink)">${svg}</div>
       <p class="small muted">Bagan bisa digeser ke samping di layar kecil. Klik kotak untuk detail.</p>
       <h3 class="h-card">Semua produk klaster ini</h3>
       <div class="chips-row">${list.map((it) => chip(it.id)).join("")}</div>`;
@@ -959,7 +992,7 @@
       </div>
       <nav class="fk-toc" aria-label="Bagian fokus produk"><a href="#fk-asal">Asal-usul</a><a href="#fk-proses">Proses</a><a href="#fk-mutu">Mutu khas</a><a href="#fk-hs">Kode HS</a><a href="#fk-lanjut">Produk lanjutan</a></nav>
       <h2 class="h-sec" id="fk-asal">Asal-usul: dari bahan baku sampai ${esc(it.n)}</h2>
-      ${lin.length ? `${bagHint()}<div class="bb-bagan" style="color:var(--ink)">${drawBagan(null, lin, id)}</div><p class="small muted">Kotak bergaris tebal = produk yang sedang difokuskan. Klik kotak lain untuk detail.</p>` : `<p>${esc(it.n)} adalah bahan dari alam (ditambang atau terbentuk langsung), tidak dibuat dari produk lain di situs ini.</p>`}
+      ${lin.length ? `${((b) => `${bagLegend()}${bagHint()}<div class="bb-bagan" style="color:var(--ink)">${b}</div>`)(drawBagan(null, lin, id))}<p class="small muted">Kotak bergaris tebal = produk yang sedang difokuskan. Klik kotak lain untuk detail.</p>` : `<p>${esc(it.n)} adalah bahan dari alam (ditambang atau terbentuk langsung), tidak dibuat dari produk lain di situs ini.</p>`}
       <h2 class="h-sec" id="fk-proses">Proses yang dilalui (${steps.length})</h2>
       ${steps.length ? `<ol class="fk-steps bb-fk-steps">${steps.map((st, i) => { const P = PR[st.pk]; return `<li class="card fk-step"><p class="fk-label">Langkah ${i + 1} · <span class="mono">${esc(P.t)}</span></p><h3 class="h-card"><button type="button" class="link-btn" data-proc="${st.pk}">${esc(P.n)}</button></h3><p>${esc(P.d)}</p><p><b>Kenapa:</b> ${esc(P.why)}</p><div class="bb-io"><div><b>Masuk</b><div class="chips-row">${st.ins.map(chip).join("")}</div></div><div><b>Keluar</b><div class="chips-row">${st.outs.map(chip).join("")}</div></div></div><p class="bb-hsout"><b>Kode HS:</b> ${esc(P.out)}</p></li>`; }).join("")}</ol>` : `<p class="muted">Tidak ada proses pengolahan sebelum produk ini.</p>`}
       <h2 class="h-sec" id="fk-mutu">Mutu khas</h2>
