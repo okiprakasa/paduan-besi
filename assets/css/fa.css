@@ -283,7 +283,11 @@ a.code-pill:hover, button.code-pill:hover { border-color: var(--accent); }
 .bg-node.bg-focus rect { stroke-width: 4; }
 .bb-fk-steps { list-style: none; padding: 0; margin: 0; }
 .fk-step { border-left-color: var(--pc); }
-.bb-io { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0; }
+.bb-io { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin: 8px 0; }
+/* chip di kolom masuk/keluar: tidak lebih lebar dari kolomnya, pola seragam (titik · nama, kode HS di bawah nama) */
+.bb-io > div { min-width: 0; }
+.bb-io .chip { display: inline-grid; grid-template-columns: 8px minmax(0, max-content); column-gap: 7px; align-items: center; max-width: 100%; overflow-wrap: anywhere; border-radius: 12px; }
+.bb-io .chip .hs { grid-column: 2; white-space: nowrap; }
 .bb-io b { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 4px; }
 .bb-hsout { font-size: .9rem; margin: 0; }
 .bb-fk-down p { margin: 6px 0 8px; }
