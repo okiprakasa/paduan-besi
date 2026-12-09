@@ -88,16 +88,16 @@ kbd { font: 600 .78rem var(--mono); border: 1px solid var(--line); border-radius
 .bb-bagan-head h2 { margin: 0; }
 .bb-bagan { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 10px; margin: 12px 0; }
 .bb-bagan svg { display: block; max-width: none; }
-.bg-edge { fill: none; stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: 1.4; }
+.bg-edge { fill: none; stroke-width: 2; opacity: .7; transition: opacity .15s, stroke-width .15s; }
 .bg-node { cursor: pointer; }
 .bg-node rect { stroke-width: 1.5; }
 .bg-node:hover rect, .bg-node:focus-visible rect { stroke-width: 3; }
 .bg-node:focus { outline: none; }
 .bg-name { font-size: 12.5px; font-weight: 600; fill: var(--ink); }
 .bg-hs { font: 11px var(--mono); fill: var(--muted); }
-.bg-proc rect { fill: var(--surface); stroke: var(--muted); stroke-dasharray: 4 3; }
+.bg-proc rect { stroke-dasharray: 5 3; }
 .bg-proc .bg-name { font-weight: 500; font-style: italic; font-size: 12px; }
-.bg-ext rect { fill: var(--bg-alt); stroke: var(--line); }
+.bg-ext rect { stroke-dasharray: 2 2; }
 .bg-src text { font-size: 12px; fill: var(--muted); font-style: italic; }
 .bb-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: .82rem; color: var(--muted); }
 .bb-legend i { display: inline-block; width: 18px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1.5px solid; }
@@ -349,3 +349,15 @@ td .src-ref { white-space: normal; }
 .fa-thr-t i.over { background: #c2410c; }
 .fa-thr-t b { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
 .fa-lim td:first-child { white-space: nowrap; }
+
+/* ---------- bagan: sorotan arah ---------- */
+.bg-node, .bg-src { transition: opacity .15s; }
+.bg-hs { font-weight: 600; }
+.bg-hint { min-height: 2.6em; margin: 10px 0 -4px; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--bg-alt); border-radius: 0 6px 6px 0; color: var(--ink); }
+.bg-svg.hl .bg-node, .bg-svg.hl .bg-src, .bg-svg.hl .bg-edge { opacity: .15; }
+.bg-svg.hl .on { opacity: 1 !important; }
+.bg-svg.hl .bg-edge.on { stroke-width: 3.2; stroke-dasharray: 9 6; animation: bgflow .7s linear infinite; }
+.bg-svg.hl .bg-node.cur rect:first-of-type { stroke-width: 3.5; filter: drop-shadow(0 2px 6px rgba(0,0,0,.25)); }
+.bg-svg.hl .bg-node.up rect:first-of-type, .bg-svg.hl .bg-node.down rect:first-of-type { stroke-width: 2.4; }
+@keyframes bgflow { to { stroke-dashoffset: -15; } }
+@media (prefers-reduced-motion: reduce) { .bg-svg.hl .bg-edge.on { animation: none; stroke-dasharray: none; } }

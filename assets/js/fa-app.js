@@ -801,31 +801,75 @@
     const W = x - GAP + 20;
     cols.forEach((c, l) => { const off = (H - c.length * ROWH) / 2; c.forEach((i, j) => { X[i] = xs[l]; Y[i] = off + j * ROWH + 7; }); });
     const wOf = (n) => (n.id.startsWith("@") ? PW : BW);
-    let edges = "", boxes = "";
-    E.forEach(([a, b]) => {
+    const uid = "bg" + (++bagUid);
+    let ci = 0;
+    const COL = []; cols.flat().forEach((i) => { COL[i] = nodes[i].id.startsWith("!") ? "#8a8f98" : BAG_PAL[ci++ % BAG_PAL.length]; });
+    const marks = {};
+    let edges = "", boxes = "", defs = "";
+    E.forEach(([a, b], e) => {
       const A = idx[a], B = idx[b];
-      const x1 = X[A] + wOf(nodes[A]), y1 = Y[A] + BH / 2, x2 = X[B], y2 = Y[B] + BH / 2, mx = (x1 + x2) / 2;
-      edges += `<path class="bg-edge" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2 - 6},${y2}" marker-end="url(#arr)"/>`;
+      const x1 = X[A] + (nodes[A].id.startsWith("!") ? BW : wOf(nodes[A])), y1 = Y[A] + BH / 2, x2 = X[B], y2 = Y[B] + BH / 2, mx = (x1 + x2) / 2;
+      const cA = COL[A], cB = COL[B], mk = uid + "m" + cB.slice(1);
+      if (!marks[mk]) { marks[mk] = 1; defs += `<marker id="${mk}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${cB}"/></marker>`; }
+      defs += `<linearGradient id="${uid}g${e}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${cA}"/><stop offset="1" stop-color="${cB}"/></linearGradient>`;
+      edges += `<path class="bg-edge" data-a="${A}" data-b="${B}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2 - 6},${y2}" stroke="url(#${uid}g${e})" marker-end="url(#${mk})"/>`;
     });
     nodes.forEach((n, i) => {
       const id = n.id, x0 = X[i], y0 = Y[i];
       if (id.startsWith("!")) {
         const ln = wrap(id.slice(1), 22);
-        boxes += `<g class="bg-src"><text x="${x0 + BW - 4}" y="${y0 + BH / 2 - (ln.length - 1) * 7 + 4}" text-anchor="end">${ln.map((t, j) => `<tspan x="${x0 + BW - 4}" dy="${j ? 14 : 0}">${esc(t)}</tspan>`).join("")}</text></g>`;
+        boxes += `<g class="bg-src" data-n="${i}"><text x="${x0 + BW - 4}" y="${y0 + BH / 2 - (ln.length - 1) * 7 + 4}" text-anchor="end">${ln.map((t, j) => `<tspan x="${x0 + BW - 4}" dy="${j ? 14 : 0}">${esc(t)}</tspan>`).join("")}</text></g>`;
         return;
       }
       if (id.startsWith("@")) {
-        const p = procOf(id), ln = wrap(PR[p].n, 20);
-        boxes += `<g class="bg-node bg-proc" tabindex="0" role="button" data-proc="${p}" aria-label="Proses ${esc(PR[p].n)}"><rect x="${x0}" y="${y0}" width="${PW}" height="${BH}" rx="${BH / 2}"/>${ln.map((t, j) => `<text class="bg-name" x="${x0 + PW / 2}" y="${y0 + BH / 2 + 4 + (j - (ln.length - 1) / 2) * 14}" text-anchor="middle">${esc(t)}</text>`).join("")}</g>`;
+        const p = procOf(id), ln = wrap(PR[p].n, 20), pc = COL[i];
+        boxes += `<g class="bg-node bg-proc" data-n="${i}" tabindex="0" role="button" data-proc="${p}" aria-label="Proses ${esc(PR[p].n)}"><rect x="${x0}" y="${y0}" width="${PW}" height="${BH}" rx="${BH / 2}" style="fill:${tint(pc)};stroke:${pc}"/>${ln.map((t, j) => `<text class="bg-name" x="${x0 + PW / 2}" y="${y0 + BH / 2 + 4 + (j - (ln.length - 1) / 2) * 14}" text-anchor="middle">${esc(t)}</text>`).join("")}</g>`;
         return;
       }
       const it = IT[id]; if (!it) return;
       const ext = k ? it.k !== k : false, c = CL[it.k], foc = id === focus;
       const ln = wrap(it.n, 22);
-      boxes += `<g class="bg-node${ext ? " bg-ext" : ""}${foc ? " bg-focus" : ""}" tabindex="0" role="button" data-item="${id}" aria-label="${esc(it.n)}"><rect x="${x0}" y="${y0}" width="${BW}" height="${BH}" rx="7" style="${ext ? "" : `fill:${tint(c.c)};stroke:${c.c}`}"/>${ln.map((t, j) => `<text class="bg-name" x="${x0 + 10}" y="${y0 + 17 + j * 14 - (ln.length === 1 ? 0 : 3)}">${esc(t)}</text>`).join("")}<text class="bg-hs" x="${x0 + 10}" y="${y0 + BH - 7}">${esc(it.hs)}</text></g>`;
+      boxes += `<g class="bg-node${ext ? " bg-ext" : ""}${foc ? " bg-focus" : ""}" data-n="${i}" tabindex="0" role="button" data-item="${id}" aria-label="${esc(it.n)}"><rect x="${x0}" y="${y0}" width="${BW}" height="${BH}" rx="7" style="fill:${ext ? `color-mix(in srgb, ${COL[i]} 7%, var(--surface))` : tint(COL[i])};stroke:${COL[i]}"/>${ext ? "" : `<rect class="bg-bar" x="${x0}" y="${y0}" width="5" height="${BH}" rx="2" style="fill:${COL[i]}"/>`}${ln.map((t, j) => `<text class="bg-name" x="${x0 + 12}" y="${y0 + 17 + j * 14 - (ln.length === 1 ? 0 : 3)}">${esc(t)}</text>`).join("")}<text class="bg-hs" x="${x0 + 12}" y="${y0 + BH - 7}" style="fill:${COL[i]}">${esc(it.hs)}</text></g>`;
     });
-    return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${k ? "Bagan klaster " + esc(CL[k].name) : "Bagan asal-usul " + esc((IT[focus] || {}).n || "")}"><defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" opacity=".45"/></marker></defs>${edges}${boxes}</svg>`;
+    return `<svg class="bg-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${k ? "Bagan klaster " + esc(CL[k].name) : "Bagan asal-usul " + esc((IT[focus] || {}).n || "")}"><defs>${defs}</defs><g class="bg-edges">${edges}</g>${boxes}</svg>`;
   }
+  /* sorotan arah saat kursor di atas kotak bagan */
+  let bagUid = 0;
+  const BAG_PAL = ["#7c3aed", "#2563eb", "#0d9488", "#d97706", "#dc2626", "#059669", "#c026d3", "#0891b2", "#ea580c", "#4f46e5", "#65a30d", "#db2777", "#b45309", "#0284c7"];
+  const HINT0 = "Arahkan kursor (atau tekan Tab) ke sebuah kotak: jalur asal (hulu) dan hasilnya (hilir) menyala, dan garisnya bergerak searah alur.";
+  const bagHint = () => `<p class="bg-hint small no-term" aria-live="polite">${HINT0}</p>`;
+  function bagHL(svg, n) {
+    const bx = svg.closest(".bb-bagan"), pv = bx && bx.previousElementSibling;
+    const hint = pv && pv.classList.contains("bg-hint") ? pv : null;
+    const paths = $$(".bg-edge", svg);
+    $$(".on, .cur, .up, .down", svg).forEach((x) => x.classList.remove("on", "cur", "up", "down"));
+    if (n == null) { svg.classList.remove("hl"); if (hint) hint.textContent = HINT0; return; }
+    const walk = (start, from, to, cls) => {
+      const seen = new Set([start]), q = [start];
+      while (q.length) { const v = q.shift(); paths.forEach((p) => { if (+p.dataset[from] === v) { p.classList.add("on", cls); const w = +p.dataset[to]; if (!seen.has(w)) { seen.add(w); q.push(w); } } }); }
+      seen.delete(start); return seen;
+    };
+    const up = walk(n, "b", "a", "up"), down = walk(n, "a", "b", "down");
+    $$("[data-n]", svg).forEach((g) => { const i = +g.dataset.n; if (i === n) g.classList.add("on", "cur"); else if (up.has(i)) g.classList.add("on", "up"); else if (down.has(i)) g.classList.add("on", "down"); });
+    svg.classList.add("hl");
+    if (hint) {
+      const name = (i) => { const g = $(`[data-n="${i}"]`, svg); return g ? (g.getAttribute("aria-label") || g.textContent).replace(/^Proses /, "").trim() : ""; };
+      const near = (set, from, to) => paths.filter((p) => +p.dataset[from] === n).map((p) => name(+p.dataset[to])).filter((x, j, a) => a.indexOf(x) === j);
+      const ins = near(up, "b", "a"), outs = near(down, "a", "b");
+      hint.innerHTML = `<b>${esc(name(n))}</b> · ${ins.length ? `← dari: ${esc(ins.join(", "))}` : "titik awal"} · ${outs.length ? `→ menjadi: ${esc(outs.join(", "))}` : "titik akhir"}`;
+    }
+  }
+  ["mouseover", "focusin"].forEach((ev) => document.addEventListener(ev, (e) => {
+    const g = e.target.closest && e.target.closest(".bg-svg [data-n]");
+    if (g) bagHL(g.ownerSVGElement || g.closest("svg"), +g.dataset.n);
+  }));
+  ["mouseout", "focusout"].forEach((ev) => document.addEventListener(ev, (e) => {
+    const g = e.target.closest && e.target.closest(".bg-svg [data-n]");
+    if (!g) return;
+    const to = e.relatedTarget;
+    if (to && to.closest && to.closest("[data-n]") === g) return;
+    bagHL(g.ownerSVGElement || g.closest("svg"), null);
+  }));
   function selectCluster(k, quiet) {
     if (!CL[k]) return;
     if (!inited.pohon) { inited.pohon = true; initPohon(); }
@@ -836,8 +880,8 @@
     const box = $("#cluBagan");
     box.innerHTML = `<div class="bb-bagan-head"><h2 class="h-sec" id="bagan-${k}">${esc(c.name)}</h2><span class="clu-pos">${esc(c.pos)}</span></div>
       <p>${esc(c.desc)}</p>
-      <div class="bb-legend"><span><i style="background:${tint(c.c)};border-color:${c.c}"></i>Produk klaster ini</span><span><i style="background:var(--bg-alt);border-color:var(--line)"></i>Bahan dari klaster lain</span><span><i style="background:var(--surface);border-color:var(--muted);border-style:dashed;border-radius:8px"></i>Proses</span></div>
-      <div class="bb-bagan" style="color:var(--ink)">${drawBagan(k)}</div>
+      <div class="bb-legend"><span><i style="background:linear-gradient(90deg,#ede4fd,#dbe7fd,#d5f0ec);border-color:#7c3aed"></i>Produk klaster ini (tiap kotak berwarna sendiri)</span><span><i style="background:var(--surface);border-color:#2563eb;border-style:dotted"></i>Bahan dari klaster lain</span><span><i style="background:linear-gradient(90deg,#fde7c8,#cdeef5,#f8d3e4);border-color:#d97706;border-style:dashed;border-radius:8px"></i>Proses</span><span><i style="background:linear-gradient(90deg,#7b3fa0,#a8741a);border:0;height:4px;align-self:center"></i>Garis: warna asal → warna tujuan</span></div>
+      ${bagHint()}<div class="bb-bagan" style="color:var(--ink)">${drawBagan(k)}</div>
       <p class="small muted">Bagan bisa digeser ke samping di layar kecil. Klik kotak untuk detail.</p>
       <h3 class="h-card">Semua produk klaster ini</h3>
       <div class="chips-row">${list.map((it) => chip(it.id)).join("")}</div>`;
@@ -915,7 +959,7 @@
       </div>
       <nav class="fk-toc" aria-label="Bagian fokus produk"><a href="#fk-asal">Asal-usul</a><a href="#fk-proses">Proses</a><a href="#fk-mutu">Mutu khas</a><a href="#fk-hs">Kode HS</a><a href="#fk-lanjut">Produk lanjutan</a></nav>
       <h2 class="h-sec" id="fk-asal">Asal-usul: dari bahan baku sampai ${esc(it.n)}</h2>
-      ${lin.length ? `<div class="bb-bagan" style="color:var(--ink)">${drawBagan(null, lin, id)}</div><p class="small muted">Kotak bergaris tebal = produk yang sedang difokuskan. Klik kotak lain untuk detail.</p>` : `<p>${esc(it.n)} adalah bahan dari alam (ditambang atau terbentuk langsung), tidak dibuat dari produk lain di situs ini.</p>`}
+      ${lin.length ? `${bagHint()}<div class="bb-bagan" style="color:var(--ink)">${drawBagan(null, lin, id)}</div><p class="small muted">Kotak bergaris tebal = produk yang sedang difokuskan. Klik kotak lain untuk detail.</p>` : `<p>${esc(it.n)} adalah bahan dari alam (ditambang atau terbentuk langsung), tidak dibuat dari produk lain di situs ini.</p>`}
       <h2 class="h-sec" id="fk-proses">Proses yang dilalui (${steps.length})</h2>
       ${steps.length ? `<ol class="fk-steps bb-fk-steps">${steps.map((st, i) => { const P = PR[st.pk]; return `<li class="card fk-step"><p class="fk-label">Langkah ${i + 1} · <span class="mono">${esc(P.t)}</span></p><h3 class="h-card"><button type="button" class="link-btn" data-proc="${st.pk}">${esc(P.n)}</button></h3><p>${esc(P.d)}</p><p><b>Kenapa:</b> ${esc(P.why)}</p><div class="bb-io"><div><b>Masuk</b><div class="chips-row">${st.ins.map(chip).join("")}</div></div><div><b>Keluar</b><div class="chips-row">${st.outs.map(chip).join("")}</div></div></div><p class="bb-hsout"><b>Kode HS:</b> ${esc(P.out)}</p></li>`; }).join("")}</ol>` : `<p class="muted">Tidak ada proses pengolahan sebelum produk ini.</p>`}
       <h2 class="h-sec" id="fk-mutu">Mutu khas</h2>
