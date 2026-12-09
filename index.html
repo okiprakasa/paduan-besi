@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peta Paduan Besi: paduan fero dari bijih sampai kode HS Bab 72</title>
+  <meta name="description" content="Panduan interaktif berbahasa Indonesia tentang paduan besi (ferroalloy): apa itu, cara membuatnya, pohon produk, dan terutama cara menentukan kode HS pos 72.02 dengan kalkulator komposisi (BTKI 2022).">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 42 L18 22 H46 L56 42 Z' fill='%23596170'/%3E%3Cpath d='M18 22 H46 L40 14 H24 Z' fill='%23858d9b'/%3E%3Cpath d='M8 42 H56 V50 H8 Z' fill='%233a404b'/%3E%3Ccircle cx='48' cy='16' r='7' fill='%23f28a1e'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css?v=1">
+  <link rel="stylesheet" href="assets/css/shell.css?v=1">
+  <link rel="stylesheet" href="assets/css/fa.css?v=1">
+  <script>try{var t=localStorage.getItem("fa-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Lewati ke konten</a>
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Buka daftar bab" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <a class="brand" href="#mulai" aria-label="Beranda">
+        <svg aria-hidden="true" viewBox="0 0 64 64"><path d="M8 42 L18 22 H46 L56 42 Z" fill="#596170"/><path d="M18 22 H46 L40 14 H24 Z" fill="#858d9b"/><path d="M8 42 H56 V50 H8 Z" fill="#3a404b"/><circle cx="48" cy="16" r="7" fill="#f28a1e"/></svg>
+        <span>Peta Paduan Besi</span>
+      </a>
+      <div class="search" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input type="search" id="gSearch" placeholder="Cari produk, istilah, proses, kode HS…" autocomplete="off" aria-label="Cari di seluruh situs" aria-controls="gResults" aria-expanded="false">
+        <kbd class="kbd" aria-hidden="true">/</kbd>
+        <div class="search-results" id="gResults" role="listbox" hidden></div>
+      </div>
+      <nav class="top-nav" id="topNav" aria-label="Pindah bab"></nav>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Ganti tema terang/gelap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="Daftar bab"></nav>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <main id="main" tabindex="-1">
+
+      <!-- ===================================================== MULAI -->
+      <section class="page" id="mulai" data-part="Overview" data-short="Starter guide">
+        <header class="page-head">
+          <p class="eyebrow">Panduan interaktif · paduan besi (ferroalloy)</p>
+          <h1>Dari bijih mangan, kromit, dan nikel laterit ke pos 72.02, beserta cara menentukan kodenya</h1>
+          <p class="lead">Paduan besi atau <b>paduan fero</b> adalah "bumbu" pembuatan baja: bongkahan logam kaya mangan, silikon, kromium, nikel, dan unsur lain yang dimasukkan ke baja cair. Situs ini menjelaskan dengan bahasa sehari-hari apa itu, bagaimana dibuat, produk apa saja, dan terutama <b>bagaimana menentukan kode HS-nya</b> dari angka komposisi, lengkap dengan kalkulator penentu pos dan subpos.</p>
+        </header>
+
+        <aside class="disclaimer callout" aria-label="Penafian">
+          <p class="disc-h"><b>Penafian</b></p>
+          <ul class="tight">
+            <li>Situs ini <b>materi edukasi</b>, bukan penetapan klasifikasi barang dan bukan nasihat hukum, kepabeanan, atau bisnis. Isinya pendapat penyusun dan tidak mewakili instansi mana pun.</li>
+            <li>Kode 8 digit dicocokkan dengan BTKI 2022 (sampai perubahan PMK 62/2025). Untuk keperluan resmi, cocokkan dengan BTKI, teks peraturan yang berlaku, dan DJBC.</li>
+            <li>Disusun dengan bantuan AI dan perlu ditelaah sebelum digunakan. Keputusan berdasarkan isi situs ini menjadi tanggung jawab pengguna.</li>
+          </ul>
+        </aside>
+
+        <h2 class="h-sec">Tiga hal yang paling penting</h2>
+        <div class="key-grid bb-keys">
+          <div class="key-card"><span class="key-n">01</span><h3>Kodenya ditentukan angka</h3><p>Pos 72.02 punya definisi berangka di Catatan 1(c) Bab 72: besi minimal 4 %, lalu Cr &gt; 10 %, Mn &gt; 30 %, P &gt; 3 %, Si &gt; 8 %, atau unsur lain total &gt; 10 %. Nama dagang tidak menentukan.</p></div>
+          <div class="key-card"><span class="key-n">02</span><h3>Subpos dari unsur yang "lewat batas"</h3><p>Catatan Subpos 2: hitung unsur yang melewati batas. Satu unsur = biner (mis. FeMn), dua = terner (mis. SiMn, FeSiCr). Lalu ada batas karbon (FeMn 2 %, FeCr 4 %) dan silikon (FeSi 55 %).</p></div>
+          <div class="key-card warn"><span class="key-n">03</span><h3>Garis batas bisa memindah bab</h3><p>Fe &lt; 4 % keluar dari Bab 72 (mis. mangan logam 81.11, kalsium silisida 28.50). Feronikel kasar ber-belerang tinggi pindah ke 75.01. Besi cermin dan NPI tanur tiup bisa jatuh di 72.01.</p></div>
+        </div>
+
+        <h2 class="h-sec">Alur belajar</h2>
+        <p class="small muted">Urutan di bawah sama dengan menu kiri.</p>
+        <div class="journey" id="journey"></div>
+
+        <h2 class="h-sec">Cara memakai situs ini</h2>
+        <ul class="tight">
+          <li><b>Istilah bisa disentuh.</b> Kata bergaris titik-titik, misalnya <span class="demo-term">paduan fero</span> atau <span class="demo-term">RKEF</span>, membuka kartu penjelasan. Istilah di dalam kartu bisa dibuka lagi.</li>
+          <li><b>Pencarian</b> (tekan <kbd>/</kbd>) mencari bab, produk, proses, istilah, dan kode HS sekaligus.</li>
+          <li><b>Kotak produk di pohon industri</b> bisa diklik untuk melihat uraian, proses pembuatnya, dan alasan kode HS.</li>
+          <li><b>Penentu pos/subpos</b> menelusuri Catatan Bab 72 langkah demi langkah dari komposisi kimia (sertifikat analisis).</li>
+        </ul>
+        <p class="side-stats small muted" id="homeStats"></p>
+      </section>
+
+      <!-- ===================================================== MIND MAP -->
+      <section class="page wide" id="mindmap" data-part="Overview" data-short="Peta pikiran" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Gambaran besar</p>
+          <h1>Peta pikiran paduan besi</h1>
+          <p class="lead">Seluruh isi situs dalam satu gambar: apa itu paduan fero, cara membuat, kelompok produk, dan dasar klasifikasi. Ketuk lingkaran untuk membuka atau menutup cabang; ketuk judul cabang untuk pindah ke babnya.</p>
+        </header>
+        <div class="mm-tools">
+          <div class="mm-actions">
+            <button class="btn small" type="button" id="mmOpen">Buka semua</button>
+            <button class="btn small" type="button" id="mmClose">Tutup semua</button>
+          </div>
+        </div>
+        <div class="card mm-box"><div class="mm-scroll" id="mmBox"></div></div>
+      </section>
+
+      <!-- ===================================================== APA -->
+      <section class="page" id="apa" data-part="A · Mengenal paduan besi" data-short="Apa itu paduan fero" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Apa itu paduan fero, dan kenapa baja membutuhkannya</h1>
+          <p class="lead">Baja adalah besi dengan sedikit karbon. Sifatnya diatur dengan menambahkan unsur lain: mangan, silikon, kromium, nikel, vanadium, dan seterusnya. Unsur-unsur itu jarang dimasukkan sebagai logam murni. Lebih murah, lebih mudah larut, dan lebih sedikit yang terbakar bila dimasukkan sebagai <b>paduan dengan besi</b>. Paduan perantara inilah yang disebut paduan fero (ferroalloy).</p>
+          <ul class="tldr">
+            <li>Paduan fero = bahan tambahan untuk baja dan besi tuang, bukan barang jadi. Sekitar 85–90 % dipakai di pembuatan baja.</li>
+            <li>Tiga tugas utama: <b>deoksidasi</b> (mengikat oksigen di baja cair), <b>pemaduan</b> (memberi sifat), dan <b>modifikasi</b> (mengatur bentuk inklusi atau grafit).</li>
+            <li>Kenapa dipadu dengan besi? Titik leburnya lebih rendah dari logam murni, berat jenisnya cocok sehingga tenggelam ke baja cair, dan proses membuatnya (mereduksi bijih bersama besi) jauh lebih murah.</li>
+            <li>Kelompok tonase terbesar: paduan mangan, paduan silikon, dan paduan kromium. Indonesia kini produsen besar NPI dan feronikel dari nikel laterit.</li>
+          </ul>
+        </header>
+
+        <h2 class="h-sec">Definisi menurut Bab 72</h2>
+        <div class="callout">
+          <p><b>Catatan 1(c) Bab 72</b> (diringkas): paduan fero adalah paduan dalam bentuk pig, blok, bongkah, atau bentuk primer semacam itu, bentuk hasil cor kontinu, juga bentuk granul atau bubuk, beraglomerasi atau tidak, yang lazim dipakai sebagai <b>bahan tambahan</b> dalam pembuatan paduan lain atau sebagai deoksidan, desulfurisasi, atau keperluan semacam itu dalam metalurgi besi, umumnya <b>tidak dapat ditempa secara berguna</b>, mengandung <b>besi 4 % atau lebih</b> dan satu atau lebih unsur berikut:</p>
+          <ul class="tight">
+            <li>kromium lebih dari 10 %,</li>
+            <li>mangan lebih dari 30 %,</li>
+            <li>fosfor lebih dari 3 %,</li>
+            <li>silikon lebih dari 8 %,</li>
+            <li>unsur lain secara total lebih dari 10 %, tidak termasuk karbon, dengan kadar tembaga maksimal 10 %.</li>
+          </ul>
+        </div>
+        <p class="src" data-src="btki,wco">Teks diringkas; bunyi resmi ada di BTKI.</p>
+
+        <h2 class="h-sec">Unsur paduan dan gunanya</h2>
+        <p>Tiap kartu menunjukkan fungsi unsur di baja, batas yang dipakai Catatan 1(c), dan produk paduan fero yang membawanya.</p>
+        <div class="fa-el-grid" id="unsurGrid"></div>
+        <p class="src" data-src="gasik20,gasik13"></p>
+
+        <h2 class="h-sec">Bentuk fisik paduan fero</h2>
+        <p>Paduan fero dijual sebagai bongkah (lump) berukuran puluhan milimeter, butiran yang diayak (mis. 10–50 mm), granul, bubuk, atau briket. Untuk HS, semua bentuk ini <b>tetap</b> di pos 72.02 asalkan komposisinya memenuhi definisi. Yang keluar hanyalah barang yang sudah dibentuk menjadi barang tertentu atau yang dapat ditempa dan tidak dipakai sebagai bahan tambahan.</p>
+        <div class="key-grid bb-keys">
+          <div class="key-card"><span class="key-n">B1</span><h3>Bongkah &amp; butiran</h3><p>Hasil cor di cetakan atau bed pasir lalu dipecah dan diayak. Bentuk paling umum.</p></div>
+          <div class="key-card"><span class="key-n">B2</span><h3>Granul &amp; bubuk</h3><p>Mis. FeSi atomisasi untuk media berat pemisahan mineral, atau bubuk untuk kawat berisi (cored wire). Tetap 72.02.</p></div>
+          <div class="key-card"><span class="key-n">B3</span><h3>Briket</h3><p>Serbuk halus diikat dengan pengikat. Tetap 72.02 sesuai komposisi paduannya.</p></div>
+        </div>
+      </section>
+
+      <!-- ===================================================== PEMBUATAN -->
+      <section class="page" id="pembuatan" data-part="A · Mengenal paduan besi" data-short="Cara membuat" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Cara membuat paduan fero</h1>
+          <p class="lead">Hampir semua paduan fero dibuat dengan cara yang sama prinsipnya: oksida logam di dalam bijih <b>direduksi</b>, yaitu oksigennya diambil oleh zat lain yang lebih "rakus" oksigen. Yang membedakan adalah zat pereduksinya.</p>
+          <ul class="tldr">
+            <li><b>Karbotermik</b>: pereduksi karbon (kokas, batubara). Murah, dipakai untuk FeMn, SiMn, FeSi, FeCr, FeNi/NPI. Hasilnya cenderung berkarbon tinggi.</li>
+            <li><b>Silikotermik</b>: pereduksi silikon (dari FeSi atau SiMn/FeSiCr). Dipakai untuk produk karbon rendah: FeMn dan FeCr karbon sedang/rendah.</li>
+            <li><b>Aluminotermik</b>: pereduksi aluminium. Reaksi sangat panas (2400–2800 K), dipakai untuk FeV, FeMo, FeTi, FeNb, FeB, kromium logam.</li>
+            <li>Alat utama: tanur busur rendam (submerged arc furnace, SAF), tanur tiup (blast furnace), tanur listrik-kiln putar (RKEF), konverter, dan bejana aluminotermik.</li>
+          </ul>
+        </header>
+
+        <h2 class="h-sec"><span class="step-dot">1</span> Menyiapkan bahan</h2>
+        <p>Bijih (mangan, kromit, laterit, kuarsit, konsentrat molibdenum, dll.) dipilah ukurannya. Bijih halus disinter, dipelet, atau dibriket agar gas bisa lewat di dalam tanur. Reduktor (kokas, semikokas, batubara, serpih kayu) dan fluks (kapur, dolomit, kuarsa) ditakar bersama. Campuran ini disebut muatan (charge).</p>
+
+        <h2 class="h-sec"><span class="step-dot">2</span> Melebur dan mereduksi</h2>
+        <p>Di <b>tanur busur rendam</b>, tiga elektroda karbon terbenam di dalam muatan. Arus listrik besar lewat muatan dan memanaskannya sampai 1.500–2.000 °C. Oksida logam bereaksi dengan karbon, misalnya MnO + C → Mn + CO. Gas CO naik dan terbakar di permukaan; logam dan terak cair turun ke dasar dan dikeluarkan lewat lubang sadap.</p>
+        <p>Untuk nikel laterit di Indonesia, bijih dikeringkan dan dikalsinasi sekaligus diprareduksi di <b>kiln putar</b>, lalu kalsin panas dilebur di <b>tanur listrik</b>: inilah RKEF. Hasilnya feronikel atau NPI. Dari satu ton kalsin biasanya diperoleh 120–140 kg feronikel kasar.</p>
+
+        <h2 class="h-sec"><span class="step-dot">3</span> Memurnikan (bila perlu)</h2>
+        <p>Paduan berkarbon tinggi bisa diturunkan karbonnya dengan meniup oksigen di konverter, atau dengan membuat ulang secara silikotermik. Feronikel kasar dimurnikan untuk membuang belerang (dengan soda atau kapur), fosfor, silikon, dan karbon. Pada tahap ini <b>kode HS bisa berubah</b>: FeMn karbon tinggi (7202.11) menjadi FeMn karbon sedang (7202.19); feronikel kasar 7501.20 menjadi feronikel 7202.60.</p>
+
+        <h2 class="h-sec"><span class="step-dot">4</span> Mencetak dan menyiapkan</h2>
+        <p>Logam cair dituang ke cetakan atau mesin cor, didinginkan, dipecah, dan diayak menjadi kelas ukuran. Sebagian digranulasi di air, diatomisasi menjadi bubuk, atau dibriket. Langkah ini <b>tidak mengubah pos</b>.</p>
+
+        <h2 class="h-sec">Tiga jalur reduksi, dibandingkan</h2>
+        <div class="table-wrap plain"><table class="simple-table">
+          <thead><tr><th>Jalur</th><th>Pereduksi</th><th>Alat</th><th>Contoh produk</th><th>Ciri hasil</th></tr></thead>
+          <tbody>
+            <tr><td><b>Karbotermik</b></td><td>Kokas, batubara, semikokas</td><td>Tanur busur rendam, tanur tiup, RKEF</td><td>FeMn HC, SiMn, FeSi, FeCr HC, NPI, FeNi</td><td>Murah; karbon di logam tinggi (kecuali bila Si tinggi)</td></tr>
+            <tr><td><b>Silikotermik</b></td><td>Silikon dari FeSi, SiMn, FeSiCr</td><td>Tanur busur terbuka, ladle, konverter</td><td>FeMn MC/LC, FeCr MC/LC, FeV (sebagian)</td><td>Karbon rendah; menghasilkan terak kaya silika</td></tr>
+            <tr><td><b>Aluminotermik</b></td><td>Serbuk aluminium</td><td>Bejana/reaktor, kadang dibantu tanur listrik</td><td>FeV, FeMo, FeTi, FeNb, FeB, Cr logam</td><td>Sangat panas, cepat, karbon sangat rendah; aluminium mahal</td></tr>
+          </tbody>
+        </table></div>
+        <p class="src" data-src="gasik20,gasik13"></p>
+        <p>Rincian tiap proses dan pengaruhnya pada kode HS ada di <a href="#proses">Katalog proses</a>; produk dan alurnya ada di <a href="#pohon">Pohon industri</a>.</p>
+      </section>
+
+      <!-- ===================================================== POHON -->
+      <section class="page wide" id="pohon" data-part="B · Pengolahan &amp; produk" data-short="Pohon industri" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Pohon industri paduan besi</h1>
+          <p class="lead">Tujuh klaster, dari bahan baku sampai hasil samping. Pilih klaster untuk melihat bagan alurnya; klik kotak produk untuk uraian dan alasan kode HS, klik kotak proses untuk penjelasan prosesnya.</p>
+        </header>
+        <div class="clu-grid bb-clu" id="cluGrid"></div>
+        <div id="cluBagan" class="bb-bagan-wrap"></div>
+      </section>
+
+      <!-- ===================================================== PROSES -->
+      <section class="page wide" id="proses" data-part="B · Pengolahan &amp; produk" data-short="Katalog proses" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Katalog proses</h1>
+          <p class="lead">Setiap proses dijelaskan: apa yang terjadi, kenapa dilakukan, dan apakah kode HS barang berubah karenanya. Prinsipnya: proses fisik (memecah, mengayak, menggiling, membriket) tidak memindah pos; proses yang mengubah komposisi bisa memindah subpos, pos, bahkan bab.</p>
+        </header>
+        <div class="field bb-filter"><label for="procQ">Saring proses</label><input id="procQ" type="search" placeholder="mis. RKEF, aluminotermik, konverter…"></div>
+        <div class="bb-proc-grid" id="procGrid"></div>
+      </section>
+
+      <!-- ===================================================== HS -->
+      <section class="page" id="hs" data-part="C · Kode HS" data-short="Dasar HS Bab 72" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Membaca kode HS paduan fero</h1>
+          <p class="lead">Kode HS adalah "alamat" barang di daftar tarif. Paduan fero tinggal di pos 72.02, tetapi tetangganya tersebar: besi pig dan besi cermin di 72.01, mangan logam di 81.11, silikon di 28.04, silisida di 28.50, feronikel kasar di 75.01. Yang memisahkan mereka adalah angka komposisi.</p>
+          <ul class="tldr">
+            <li>Dibaca seperti alamat: Bab → Pos → Subpos → Pos tarif.</li>
+            <li>Untuk 72.02, ASEAN tidak menambah perincian: semua pos tarif berakhiran .00, jadi yang menentukan adalah subpos 6 digit WCO.</li>
+            <li>Langkahnya: (1) cek Fe ≥ 4 %; (2) cek bukan besi pig/besi cermin; (3) cek batas Catatan 1(c); (4) hitung unsur yang lewat batas (Catatan Subpos 2); (5) baca batas karbon/silikon di teks subpos.</li>
+          </ul>
+        </header>
+
+        <h2 class="h-sec">Membaca kode seperti alamat</h2>
+        <div class="card bb-anat" id="anatomy"></div>
+
+        <h2 class="h-sec">Peta batas komposisi</h2>
+        <p>Tabel ini merangkum angka-angka yang memisahkan besi pig, besi cermin, paduan fero, dan baja. Semua persen menurut berat.</p>
+        <div class="table-wrap plain"><table class="simple-table fa-lim">
+          <thead><tr><th>Unsur</th><th>Besi pig (1(a))</th><th>Besi cermin (1(b))</th><th>Paduan fero (1(c)) bila…</th><th>Besi pig paduan (Subpos 1(a))</th></tr></thead>
+          <tbody>
+            <tr><td><b>Besi</b></td><td colspan="2">sisanya (dominan)</td><td>≥ 4 %</td><td>—</td></tr>
+            <tr><td><b>Karbon</b></td><td colspan="2">&gt; 2 %</td><td>tidak dihitung</td><td>—</td></tr>
+            <tr><td><b>Kromium</b></td><td colspan="2">≤ 10 %</td><td>&gt; 10 %</td><td>&gt; 0,2 %</td></tr>
+            <tr><td><b>Mangan</b></td><td>≤ 6 %</td><td>&gt; 6 % s.d. 30 %</td><td>&gt; 30 %</td><td>—</td></tr>
+            <tr><td><b>Fosfor</b></td><td colspan="2">≤ 3 %</td><td>&gt; 3 %</td><td>— (pig bukan paduan dibagi P 0,5 %)</td></tr>
+            <tr><td><b>Silikon</b></td><td colspan="2">≤ 8 %</td><td>&gt; 8 %</td><td>—</td></tr>
+            <tr><td><b>Unsur lain</b></td><td colspan="2">total ≤ 10 %</td><td>total &gt; 10 % (Cu ≤ 10 %)</td><td>Cu &gt; 0,3; Ni &gt; 0,3; Al, Mo, Ti, W, V &gt; 0,1 %</td></tr>
+          </tbody>
+        </table></div>
+        <p class="src" data-src="btki,wco">Catatan 1(a)–(c) dan Catatan Subpos 1(a) Bab 72, diringkas.</p>
+
+        <h2 class="h-sec">Catatan yang paling sering dipakai</h2>
+        <ol class="rules">
+          <li><span class="rule-n">1a</span><div><b>Catatan 1(a) Bab 72, besi pig</b>: paduan besi-karbon tidak dapat ditempa, karbon &gt; 2 %, boleh mengandung unsur lain dalam batas: Cr ≤ 10, Mn ≤ 6, P ≤ 3, Si ≤ 8, unsur lain total ≤ 10 %.</div></li>
+          <li><span class="rule-n">1b</span><div><b>Catatan 1(b), besi cermin (spiegeleisen)</b>: paduan besi-karbon dengan Mn &gt; 6 % tetapi ≤ 30 %, selain itu memenuhi batas besi pig. Masuk 72.01 bersama besi pig paduan (7201.50).</div></li>
+          <li><span class="rule-n">1c</span><div><b>Catatan 1(c), paduan fero</b>: Fe ≥ 4 % dan salah satu: Cr &gt; 10, Mn &gt; 30, P &gt; 3, Si &gt; 8, unsur lain total &gt; 10 % (tidak termasuk karbon, Cu maks. 10 %). Bentuk primer, granul, bubuk; dipakai sebagai bahan tambahan; umumnya tidak dapat ditempa.</div></li>
+          <li><span class="rule-n">S1</span><div><b>Catatan Subpos 1(a)</b>: besi pig paduan = besi pig yang mengandung satu atau lebih: Cr &gt; 0,2; Cu &gt; 0,3; Ni &gt; 0,3; atau Al, Mo, Ti, W, V &gt; 0,1 %.</div></li>
+          <li><span class="rule-n">S2</span><div><b>Catatan Subpos 2</b>: untuk subpos 72.02, paduan fero dianggap <b>biner</b> bila hanya satu unsur yang melewati batas Catatan 1(c); <b>terner</b> atau <b>kuaterner</b> bila dua atau tiga unsur melewatinya. Dalam penerapan ini, "unsur lain" yang tidak disebut di Catatan 1(c) masing-masing harus melebihi 10 %.</div></li>
+          <li><span class="rule-n">XV</span><div><b>Catatan 5 Bagian XV</b>: paduan logam tidak mulia diklasifikasikan sebagai paduan logam yang <b>dominan menurut berat</b>. Inilah yang dipakai bila Fe &lt; 4 %: mis. mangan logam dengan sedikit besi tetap 81.11.</div></li>
+        </ol>
+        <p class="src" data-src="btki,wco">Teks catatan diringkas; bunyi resmi ada di BTKI.</p>
+
+        <h2 class="h-sec">Subpos 72.02 dalam satu daftar</h2>
+        <div class="table-wrap plain"><table class="simple-table">
+          <thead><tr><th>Kode</th><th>Uraian</th><th>Pembeda</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">7202.11.00</td><td>Fero-mangan, C &gt; 2 %</td><td>Biner Mn; karbon</td></tr>
+            <tr><td class="mono">7202.19.00</td><td>Fero-mangan lainnya</td><td>Biner Mn; C ≤ 2 %</td></tr>
+            <tr><td class="mono">7202.21.00</td><td>Fero-silikon, Si &gt; 55 %</td><td>Biner Si; silikon</td></tr>
+            <tr><td class="mono">7202.29.00</td><td>Fero-silikon lainnya</td><td>Biner Si; Si ≤ 55 % (termasuk FeSiMg bila Mg ≤ 10 %)</td></tr>
+            <tr><td class="mono">7202.30.00</td><td>Fero-silikon-mangan</td><td>Terner Si + Mn</td></tr>
+            <tr><td class="mono">7202.41.00</td><td>Fero-kromium, C &gt; 4 %</td><td>Biner Cr; karbon</td></tr>
+            <tr><td class="mono">7202.49.00</td><td>Fero-kromium lainnya</td><td>Biner Cr; C ≤ 4 %</td></tr>
+            <tr><td class="mono">7202.50.00</td><td>Fero-silikon-kromium</td><td>Terner Si + Cr</td></tr>
+            <tr><td class="mono">7202.60.00</td><td>Fero-nikel</td><td>Biner Ni (Ni &gt; 10 %)</td></tr>
+            <tr><td class="mono">7202.70.00</td><td>Fero-molibdenum</td><td>Biner Mo</td></tr>
+            <tr><td class="mono">7202.80.00</td><td>Fero-tungsten dan fero-silikon-tungsten</td><td>W, atau W + Si</td></tr>
+            <tr><td class="mono">7202.91.00</td><td>Fero-titanium dan fero-silikon-titanium</td><td>Ti, atau Ti + Si</td></tr>
+            <tr><td class="mono">7202.92.00</td><td>Fero-vanadium</td><td>Biner V</td></tr>
+            <tr><td class="mono">7202.93.00</td><td>Fero-niobium</td><td>Biner Nb</td></tr>
+            <tr><td class="mono">7202.99.00</td><td>Lain-lain</td><td>FeB, FeP, FeAl, CaSi, kombinasi lain</td></tr>
+          </tbody>
+        </table></div>
+
+        <h2 class="h-sec">Enam aturan KUMHS, versi singkat</h2>
+        <ol class="tight">
+          <li><b>KUMHS 1</b>: klasifikasi ditentukan teks pos dan catatan bagian/bab. Judul bab hanya petunjuk.</li>
+          <li><b>KUMHS 2</b>: (a) barang belum lengkap atau terurai yang sudah berkarakter barang jadi; (b) campuran dan barang gabungan dirujuk ke aturan 3.</li>
+          <li><b>KUMHS 3</b>: bila dua pos mungkin: (a) uraian paling spesifik, (b) karakter utama, (c) pos dengan nomor terakhir.</li>
+          <li><b>KUMHS 4</b>: barang yang tidak tercakup pos mana pun → pos untuk barang paling mirip.</li>
+          <li><b>KUMHS 5</b>: kemasan dan wadah.</li>
+          <li><b>KUMHS 6</b>: pemilihan subpos memakai teks subpos dan catatan subpos (untuk 72.02: Catatan Subpos 2), hanya antar subpos setingkat.</li>
+        </ol>
+
+        <h2 class="h-sec">Tanya-jawab</h2>
+        <div class="faq">
+          <details><summary>Kenapa FeCr karbon tinggi dengan Si 9 % bisa jatuh ke 7202.50, bukan 7202.41?</summary><p>Karena Si 9 % melewati batas 8 % Catatan 1(c). Dengan Cr dan Si sama-sama lewat batas, Catatan Subpos 2 menjadikannya terner Fe-Si-Cr. Karena itu sertifikat analisis harus dibaca utuh, bukan hanya unsur utamanya.</p></details>
+          <details><summary>FeSiMg (nodulariser) masuk mana?</summary><p>Mg dihitung sebagai "unsur lain". Bila Mg ≤ 10 % (umumnya 5–9 %), hanya Si yang lewat batas sehingga biner fero-silikon; Si ≤ 55 % → 7202.29. Bila Mg &gt; 10 %, Si dan Mg sama-sama lewat batas → tidak ada subpos khusus → 7202.99.</p></details>
+          <details><summary>Apakah NPI selalu 7202.60?</summary><p>Tidak. NPI dengan Ni &gt; 10 % biasanya memenuhi syarat paduan fero (unsur lain total &gt; 10 %) dan menjadi fero-nikel 7202.60. NPI berkadar rendah (mis. Ni 2–8 % dari tanur tiup, C &gt; 2 %) sering masih memenuhi batas besi pig, sehingga menjadi besi pig paduan 7201.50. Lihat <a href="#nikel">Nikel: NPI vs feronikel</a>.</p></details>
+          <details><summary>Bubuk atau briket paduan fero masuk 72.05?</summary><p>Tidak. Pos 72.05 untuk butiran dan bubuk besi pig, besi cermin, besi, atau baja. EN 72.02 menegaskan paduan fero dalam bentuk granul atau bubuk, beraglomerasi atau tidak, tetap di 72.02.</p></details>
+        </div>
+      </section>
+
+      <!-- ===================================================== PENENTU -->
+      <section class="page wide" id="penentu" data-part="C · Kode HS" data-short="Penentu pos/subpos 72.02" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Kalkulator penentu pos dan subpos paduan fero</h1>
+          <p class="lead">Masukkan komposisi kimia dari sertifikat analisis (% berat). Alat ini menelusuri Catatan 1(a)–(c) Bab 72, Catatan Subpos 1 dan 2, pengecualian di Explanatory Notes 72.02 dan 75.01, serta Catatan 5 Bagian XV, lalu menunjukkan setiap langkahnya.</p>
+          <ul class="tldr">
+            <li>Isi unsur yang tertera di sertifikat; besi otomatis dihitung sebagai sisa (bisa dimatikan).</li>
+            <li>Garis tegak di diagram batang = batas Catatan 1(c). Batang merah berarti unsur itu "lewat batas" dan ikut dihitung di Catatan Subpos 2.</li>
+            <li>Coba contoh cepat untuk melihat kasus-kasus perbatasan: FeCr Si 9 %, FeSiMg Mg 12 %, CaSi Fe 3 %, feronikel kasar.</li>
+          </ul>
+        </header>
+
+        <div class="bb-calc">
+          <form class="card bb-calc-in" id="pkForm" autocomplete="off" onsubmit="return false">
+            <h3 class="h-card">Data barang</h3>
+            <div class="field"><label>Contoh cepat</label>
+              <div class="seg fa-presets" id="pkPresets"></div>
+            </div>
+            <div class="field"><label for="pkBentuk">Bentuk dan penggunaan</label>
+              <select id="pkBentuk">
+                <option value="asal">Bongkah, pig, blok, granul, bubuk, briket; dipakai sebagai bahan tambahan</option>
+                <option value="tempa">Dapat ditempa secara berguna, tidak dipakai sebagai bahan tambahan</option>
+                <option value="barang">Sudah dibentuk menjadi barang (coran berbentuk, batang, dll.)</option>
+              </select>
+            </div>
+            <div class="field"><label for="pkMurni">Feronikel: siap dipakai di pabrik baja?</label>
+              <select id="pkMurni">
+                <option value="auto">Tentukan dari belerang (S ≥ 0,5 % = kasar)</option>
+                <option value="ya">Ya, sudah dimurnikan</option>
+                <option value="tidak">Tidak, harus dimurnikan dulu</option>
+              </select>
+            </div>
+            <label class="fa-check"><input type="checkbox" id="pkAuto" checked> Besi (Fe) = 100 − jumlah unsur lain</label>
+            <div class="bb-num-grid fa-num-grid" id="pkGrid"></div>
+            <p><button type="button" class="btn small" id="pkClear">Kosongkan</button></p>
+            <p class="small muted">"Lainnya (tidak dirinci)" hanya ikut dalam total unsur lain. Untuk Catatan Subpos 2 setiap unsur di atas 10 % perlu dirinci sendiri.</p>
+          </form>
+          <div class="card bb-calc-out" id="pkOut" aria-live="polite"></div>
+        </div>
+
+        <details class="more">
+          <summary>Urutan logika yang dipakai</summary>
+          <ol class="tight">
+            <li>Barang berbentuk barang jadi → keluar dari 72.01/72.02 (dikaji).</li>
+            <li>Fe &lt; 4 % → bukan paduan fero. Bila logam Bagian XV dominan: diklasifikasikan sebagai logam yang terberat (Catatan 5 Bagian XV), mis. Mn → 8111.00.90, Cr → 8112.21.00. Bila Ca–Si → 2850.00.00; Si dominan → 2804.69/2804.61. Selain itu kaji 38.24.</li>
+            <li>C &gt; 2 % dan memenuhi batas besi pig → 7201.10/7201.20/7201.50; Mn 6–30 % → besi cermin 7201.50.</li>
+            <li>Ada unsur yang lewat batas Catatan 1(c)? Tidak → kaji sebagai baja (72.06–72.29) atau baja tahan karat.</li>
+            <li>Cu &gt; 10 % → bukan paduan fero. Dapat ditempa dan bukan bahan tambahan → 72.18–72.29/Bab 75.</li>
+            <li>Biner nikel dengan S ≥ 0,5 % atau perlu dimurnikan → 7501.20.00 (EN 75.01).</li>
+            <li>Kumpulan unsur yang lewat batas menentukan subpos; batas C (FeMn 2 %, FeCr 4 %) dan Si (FeSi 55 %) memilih subpos 6 digit.</li>
+          </ol>
+        </details>
+        <p class="src" data-src="btki,wco">Batas dari Catatan Bab 72, Catatan Subpos Bab 72, Catatan 5 Bagian XV, EN 72.02 dan 75.01.</p>
+        <div class="callout">
+          <b>Batas alat ini.</b> Alat hanya membaca angka. Klasifikasi juga bergantung pada hal yang tidak terlihat dari angka: apakah barang lazim dipakai sebagai bahan tambahan, dapat ditempa atau tidak, cara dibuat, dan pengecualian lain di Explanatory Notes. Komposisi dari satu sertifikat bisa berbeda dengan barang sebenarnya. Hasilnya bahan diskusi, bukan penetapan.
+        </div>
+      </section>
+
+      <!-- ===================================================== KAMUS -->
+      <section class="page wide" id="kamus" data-part="C · Kode HS" data-short="Kamus HS" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Kamus HS paduan besi</h1>
+          <p class="lead">Semua pos dan pos tarif yang muncul di situs ini, disusun bertingkat. Pilih kode untuk melihat uraiannya dan produk yang masuk ke sana.</p>
+        </header>
+        <div class="field bb-filter"><label for="kamusQ">Cari kode atau uraian</label><input id="kamusQ" type="search" placeholder="mis. 7202, kromium, nikel…"></div>
+        <div class="kamus-grid">
+          <div class="card ktree" id="kTree"></div>
+          <div class="card kcard" id="kCard"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================== TABEL -->
+      <section class="page wide" id="tabel" data-part="C · Kode HS" data-short="Tabel produk → HS" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Tabel produk dan kode HS</h1>
+          <p class="lead">Semua produk di situs ini dalam satu tabel. Saring per klaster atau ketik nama produk/kode.</p>
+        </header>
+        <div class="table-tools bb-tools">
+          <div class="seg" id="tabSeg"></div>
+          <input id="tabQ" type="search" placeholder="Cari produk atau kode…" aria-label="Cari di tabel">
+        </div>
+        <div class="table-wrap plain"><table class="simple-table bb-table" id="tabT"></table></div>
+      </section>
+
+      <!-- ===================================================== NIKEL -->
+      <section class="page" id="nikel" data-part="D · Pendalaman" data-short="Nikel: NPI vs feronikel" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Nikel: NPI, feronikel, feronikel kasar, dan matte</h1>
+          <p class="lead">Indonesia mengolah bijih nikel laterit menjadi beberapa produk yang namanya mirip tetapi kodenya berbeda. Nama dagang "NPI" atau "FeNi" tidak menentukan; yang menentukan adalah kadar nikel, karbon, belerang, dan apakah barang masih harus dimurnikan.</p>
+          <ul class="tldr">
+            <li>Ni &gt; 10 % dan Fe ≥ 4 %, siap dipakai → fero-nikel <b>7202.60.00</b> (termasuk NPI RKEF berkadar tinggi).</li>
+            <li>Ni rendah (≤ 10 %), C &gt; 2 %, unsur lain dalam batas besi pig → besi pig paduan <b>7201.50.00</b>.</li>
+            <li>Feronikel tak murni, S ≥ 0,5 %, harus dimurnikan dulu → <b>7501.20.00</b>.</li>
+            <li>Nikel matte (sulfida Ni-Fe hasil sulfidasi) → <b>7501.10.00</b>; nikel logam → 7502.</li>
+          </ul>
+        </header>
+
+        <h2 class="h-sec">Satu bijih, empat jalan</h2>
+        <div class="table-wrap plain"><table class="simple-table">
+          <thead><tr><th>Produk</th><th>Proses</th><th>Ciri komposisi (umum)</th><th>Kode</th><th>Kenapa</th></tr></thead>
+          <tbody>
+            <tr><td><b>NPI tanur tiup</b></td><td>Tanur tiup kecil, kokas</td><td>Ni ±1,5–8 %, C &gt; 2 %, Cr ±1–3 %</td><td class="mono">7201.50.00</td><td>Memenuhi batas besi pig; Ni &gt; 0,3 % atau Cr &gt; 0,2 % → besi pig paduan</td></tr>
+            <tr><td><b>NPI RKEF</b></td><td>Kiln putar + tanur listrik</td><td>Ni ±10–15 %, C 1,5–3 %</td><td class="mono">7202.60.00</td><td>Ni &gt; 10 % → unsur lain total &gt; 10 %; biner Ni</td></tr>
+            <tr><td><b>Feronikel</b></td><td>RKEF + pemurnian</td><td>Ni ±20–40 %, C dan S rendah</td><td class="mono">7202.60.00</td><td>Biner fero-nikel, siap dipakai</td></tr>
+            <tr><td><b>Feronikel kasar</b></td><td>RKEF tanpa pemurnian</td><td>S ≥ 0,5 %, P, Si, C tinggi</td><td class="mono">7501.20.00</td><td>EN 75.01: produk antara metalurgi nikel</td></tr>
+            <tr><td><b>Nikel matte</b></td><td>RKEF + sulfidasi + konverter</td><td>Ni ±70–78 %, S ±20 %</td><td class="mono">7501.10.00</td><td>Sulfida nikel, bahan pemurnian nikel</td></tr>
+          </tbody>
+        </table></div>
+        <p class="src" data-src="btki,wco,gasik20,kira">Kisaran komposisi umum; cek sertifikat tiap kiriman.</p>
+
+        <h2 class="h-sec">Garis Ni 10 %: kenapa begitu penting</h2>
+        <p>Nikel tidak disebut namanya di Catatan 1(c). Ia masuk kelompok "unsur lain" yang batasnya total &gt; 10 %. Jadi NPI dengan Ni 12 % (unsur lain lain sedikit) lolos sebagai paduan fero, sedangkan NPI Ni 8 % dengan C &gt; 2 % dan Cr, Si, P dalam batas masih berstatus besi pig. Karena unsur lain dihitung total, Ni 8 % + Co 0,3 % + unsur lain kecil tetap ≤ 10 %; tetapi bila jumlahnya melampaui 10 %, statusnya bisa berubah. Di Catatan Subpos 2, Ni dihitung sebagai unsur paduan hanya bila Ni sendiri &gt; 10 %.</p>
+        <p>Coba di <a href="#penentu">Penentu pos/subpos</a> dengan contoh "NPI Ni 12 %" dan "NPI Ni 8 %".</p>
+
+        <h2 class="h-sec">Garis belerang 0,5 %</h2>
+        <p>EN 75.01 menyebut feronikel tak murni sebagai produk antara metalurgi nikel bila belerangnya 0,5 % atau lebih atau bila masih banyak pengotor sehingga harus dimurnikan sebelum dipakai di industri baja. Feronikel yang sudah dimurnikan dan dipakai sebagai bahan tambahan baja masuk 72.02. Jadi feronikel yang sama bisa berpindah pos setelah tahap pemurnian.</p>
+
+        <h2 class="h-sec">Rantai hilir di Indonesia</h2>
+        <p>NPI dan feronikel dilebur bersama FeCr di tanur listrik lalu dimurnikan di konverter AOD menjadi baja tahan karat (slab 7218.91.00, lalu dicanai menjadi lembaran 72.19/72.20). Terak RKEF yang digranulasi dengan air (pasir terak) masuk 2618.00.00; terak bongkah 2619.00.00. Lihat klaster <a href="#klaster/ni">Nikel</a> di pohon industri.</p>
+      </section>
+
+      <!-- ===================================================== BATAS -->
+      <section class="page" id="batas" data-part="D · Pendalaman" data-short="Kasus sulit &amp; batas pos" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Kasus sulit dan barang yang keluar dari 72.02</h1>
+          <p class="lead">Explanatory Notes pos 72.02 menyebut barang yang tidak termasuk walaupun dipakai di industri baja seperti paduan fero. Di bawahnya ada kasus perbatasan yang paling sering membingungkan.</p>
+        </header>
+
+        <h2 class="h-sec">Pengecualian dalam EN 72.02</h2>
+        <ol class="rules">
+          <li><span class="rule-n">a</span><div><b>Oksida molibdenum, kalsium molibdat, silikon karbida, kalsium silisida dan mangan silisida</b> (dua yang terakhir bila Fe &lt; 4 %) → Bab 28 (mis. 2850.00.00, 2849.20.00).  Ini produk kimia yang dipakai dengan cara yang sama seperti paduan fero.</div></li>
+          <li><span class="rule-n">b</span><div><b>Fero-uranium</b> → pos 28.44.</div></li>
+          <li><span class="rule-n">c</span><div><b>Fero-serium</b> dan paduan piroforik lain → pos 36.06 (batu api pemantik 3606.90.30).</div></li>
+          <li><span class="rule-n">d</span><div><b>"Feronikel" dan "feronikel-krom" yang dapat ditempa</b> dan tidak dipakai sebagai bahan tambahan → 72.18–72.29 atau Bab 75.</div></li>
+        </ol>
+        <p class="src" data-src="wco,btki">EN 72.02, diringkas.</p>
+
+        <h2 class="h-sec">Kasus perbatasan</h2>
+        <div class="faq">
+          <details open><summary>Mangan logam elektrolitik dengan Fe 0,05 %</summary><p>Fe &lt; 4 % sehingga bukan paduan fero. Mangan adalah logam Bagian XV yang dominan → 81.11; bentuk tidak ditempa di BTKI 8111.00.90. Hal yang sama untuk kromium logam (8112.21.00).</p></details>
+          <details><summary>Kalsium silikon (CaSi) dengan Fe 6 % vs Fe 3 %</summary><p>Fe 6 %: Ca dan Si sama-sama &gt; batas (Si &gt; 8, Ca &gt; 10) → terner tanpa subpos sendiri → 7202.99.00. Fe 3 %: bukan paduan fero; EN 72.02 (a) menempatkan kalsium silisida di Bab 28 → 2850.00.00. Selisih 1–2 % besi memindahkan bab.</p></details>
+          <details><summary>Silikon logam (Si 98–99 %)</summary><p>Silikon adalah unsur bukan logam di Bab 28. Si &lt; 99,99 % → 2804.69.00; Si ≥ 99,99 % (kelas elektronik) → 2804.61.00. Bukan 72.02 karena Fe &lt; 4 %.</p></details>
+          <details><summary>FeSi45 dengan Al 1,5 %</summary><p>Hanya Si yang lewat batas (Al 1,5 % jauh di bawah 10 %) → biner fero-silikon; Si 45 % ≤ 55 % → 7202.29.00.</p></details>
+          <details><summary>FeTi35 dengan Al 14 %</summary><p>Ti 35 % dan Al 14 % sama-sama &gt; 10 % → Fe-Ti-Al. Subpos 7202.91 hanya untuk fero-titanium dan fero-silikon-titanium, sehingga kombinasi Ti-Al jatuh ke 7202.99.00. Bandingkan FeTi70 (Al 4 %) → 7202.91.00.</p></details>
+          <details><summary>FeMn karbon tinggi dengan Si 9 %</summary><p>Mn dan Si sama-sama lewat batas → terner fero-silikon-mangan 7202.30.00, walaupun dijual sebagai FeMn. Kadar Si sekecil itu cukup untuk memindah subpos.</p></details>
+          <details><summary>Paduan Fe-Mo hasil daur ulang dengan Cu 12 %</summary><p>Catatan 1(c) mensyaratkan tembaga maksimal 10 %. Cu 12 % → bukan paduan fero; klasifikasi mengikuti Catatan 5 Bagian XV (logam dominan). Perlu kajian.</p></details>
+          <details><summary>Terak, debu, dan mikrosilika dari pabrik paduan fero</summary><p>Terak granulasi (pasir terak) → 2618.00.00; terak bongkah → 2619.00.00; mikrosilika (silica fume) dari penangkap debu tanur FeSi → 2811.22.10. Terak yang masih mengandung butiran logam berharga dan dijual untuk diambil logamnya dikaji di 26.20.</p></details>
+          <details><summary>Paduan induk (master alloy) untuk aluminium</summary><p>Mis. Al-Mn atau Al-Ti dengan Fe &lt; 4 % → bukan paduan fero; aluminium dominan → 76.01 (paduan aluminium tidak ditempa 7601.20.00). Paduan tembaga induk (mis. Cu-P) memiliki pos sendiri 74.05.</p></details>
+        </div>
+
+        <h2 class="h-sec">Daftar periksa sebelum menentukan kode</h2>
+        <ul class="tight">
+          <li>Sertifikat analisis lengkap? Semua unsur yang bisa &gt; 8–10 % (Si, Al, Mg, Ca, Ti, Ni) harus ada angkanya.</li>
+          <li>Besi diukur atau dihitung sebagai sisa? Untuk barang dengan Fe mendekati 4 %, minta angka Fe terukur.</li>
+          <li>Bentuk barang: bongkah/granul/bubuk/briket, atau sudah berbentuk barang?</li>
+          <li>Dipakai sebagai bahan tambahan? Dapat ditempa?</li>
+          <li>Untuk feronikel: kadar S dan apakah perlu pemurnian.</li>
+        </ul>
+      </section>
+
+      <!-- ===================================================== UJI LAB -->
+      <section class="page wide" id="ujilab" data-part="D · Pendalaman" data-short="Uji laboratorium" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Uji laboratorium paduan fero</h1>
+          <p class="lead">Karena kodenya ditentukan komposisi, angka laboratorium adalah dasar klasifikasi. Tabel ini merangkum uji yang umum, standar acuannya, prinsip alatnya, dan kenapa penting untuk kode HS.</p>
+        </header>
+        <div class="two-col bb-lab-head">
+          <div class="card"><h3 class="h-card">Alat inti</h3><p class="small">Penghancur dan pembagi contoh · penggerus (ring mill) · neraca analitik · spektrometer XRF (bead lebur) · ICP-OES · analisator C/S pembakaran inframerah · peralatan titrasi dan gravimetri · ayakan.</p></div>
+          <div class="card"><h3 class="h-card">Ingat</h3><p class="small">Paduan fero sering tidak homogen (segregasi saat membeku). Contoh yang mewakili lot jauh lebih menentukan daripada ketelitian alat. Standar pengambilan dan preparasi contoh paduan fero disusun oleh ISO/TC 132.</p></div>
+        </div>
+        <div class="table-tools bb-tools"><input id="labQ" type="search" placeholder="Saring uji, mis. karbon, XRF, nikel…" aria-label="Saring uji"></div>
+        <div class="table-wrap plain"><table class="simple-table" id="labT"></table></div>
+        <p class="src" data-src="iso_tc132,gasik20"></p>
+        <div class="callout soft">Nomor standar ditulis untuk ditelusuri; cek edisi yang berlaku di laboratorium. Laboratorium yang berbeda dapat memakai metode setara yang lain.</div>
+      </section>
+
+      <!-- ===================================================== TAMBAH -->
+      <section class="page" id="tambah" data-part="D · Pendalaman" data-short="Kalkulator penambahan" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Kalkulator penambahan paduan dan unit nikel</h1>
+          <p class="lead">Kenapa pabrik baja membeli paduan fero? Untuk menaikkan kadar unsur di baja cair sampai target. Kalkulator ini menunjukkan berapa banyak yang diperlukan, dan berapa nikel yang terkandung di satu kiriman NPI atau feronikel.</p>
+        </header>
+
+        <h2 class="h-sec">Berapa kg paduan yang perlu ditambahkan?</h2>
+        <div class="bb-calc">
+          <form class="card bb-calc-in" autocomplete="off" onsubmit="return false">
+            <div class="field"><label for="adAlloy">Paduan</label><select id="adAlloy"></select></div>
+            <div class="bb-num-grid">
+              <label>Berat baja cair <small>ton</small><input type="number" step="any" id="adW" value="100"></label>
+              <label>Kadar <span class="adEl">Mn</span> awal <small>%</small><input type="number" step="any" id="adA" value="0.1"></label>
+              <label>Kadar <span class="adEl">Mn</span> target <small>%</small><input type="number" step="any" id="adB" value="1.2"></label>
+              <label><span class="adEl">Mn</span> di paduan <small>%</small><input type="number" step="any" id="adK"></label>
+              <label>Karbon di paduan <small>%</small><input type="number" step="any" id="adCk"></label>
+              <label>Pemulihan (recovery) <small>%</small><input type="number" step="any" id="adR"></label>
+            </div>
+          </form>
+          <div class="card bb-calc-out" id="adOut" aria-live="polite"></div>
+        </div>
+        <div class="formula">kg paduan = berat baja (kg) × (target − awal) ÷ (kadar unsur di paduan × pemulihan)</div>
+        <p class="small muted">Pemulihan adalah bagian unsur yang benar-benar masuk ke baja; sisanya teroksidasi ke terak. Angka bawaan adalah kisaran umum untuk latihan.</p>
+
+        <h2 class="h-sec">Unit nikel</h2>
+        <p>Perdagangan NPI dan feronikel biasanya dihitung per <b>ton nikel terkandung</b>, bukan per ton barang.</p>
+        <div class="card">
+          <div class="bb-num-grid">
+            <label>Tonase barang <small>ton</small><input type="number" step="any" id="niT" value="10000"></label>
+            <label>Kadar Ni <small>%</small><input type="number" step="any" id="niP" value="12"></label>
+            <label>Produksi baja tahan karat <small>ton</small><input type="number" step="any" id="niS" value="100000"></label>
+            <label>Ni di baja tahan karat <small>%</small><input type="number" step="any" id="niQ" value="8"></label>
+          </div>
+          <div id="niOut" aria-live="polite"></div>
+        </div>
+        <p class="src" data-src="kira">Rumus neraca massa sederhana; pemulihan dan kadar paduan adalah kisaran umum.</p>
+      </section>
+
+      <!-- ===================================================== LATIHAN -->
+      <section class="page" id="latihan" data-part="E · Latihan" data-short="Latihan soal" hidden>
+        <header class="page-head">
+          <p class="eyebrow" data-auto-eb></p>
+          <h1>Latihan soal</h1>
+          <p class="lead">Soal disusun otomatis dari isi situs: kode HS produk, arti istilah, konsep klasifikasi, dan hitungan pos/subpos dari komposisi. Riwayat skor disimpan di peramban ini saja.</p>
+        </header>
+        <div class="card bb-quiz">
+          <div class="bb-quiz-top">
+            <div class="seg" id="qzSeg"></div>
+            <span class="small muted" id="qzScore"></span>
+          </div>
+          <div id="qzBox" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================== FOKUS -->
+      <section class="page wide" id="fokus" data-part="Tools" data-short="Fokus satu produk" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Tools</p>
+          <h1>Fokus produk: semua tentang satu produk</h1>
+          <p class="lead">Pilih satu produk untuk melihat asal-usulnya (bagan dari bahan baku), setiap proses yang dilalui, mutu khasnya, kode HS beserta jalurnya di BTKI dan alasannya, serta produk lanjutannya.</p>
+        </header>
+        <div class="fk-picker">
+          <label class="fk-field"><span>Cari nama produk</span>
+            <input type="search" id="fkSearch" list="fkList" placeholder="ketik: feronikel, FeCr, silikomangan…" autocomplete="off">
+            <datalist id="fkList"></datalist>
+          </label>
+          <label class="fk-field"><span>atau pilih dari daftar</span>
+            <select id="fkSelect" aria-label="Pilih produk"></select>
+          </label>
+        </div>
+        <div class="fk-quick" id="fkQuick" role="group" aria-label="Pilihan cepat"></div>
+        <div id="fkOut" class="fk-out" aria-live="polite"></div>
+      </section>
+
+      <!-- ===================================================== GLOSARIUM -->
+      <section class="page" id="glosarium" data-part="Tools" data-short="Glosarium" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Tools</p>
+          <h1>Glosarium</h1>
+          <p class="lead">Istilah paduan fero, proses, unsur, mutu, dan HS dengan penjelasan singkat. Istilah yang sama otomatis bergaris titik-titik di seluruh situs.</p>
+        </header>
+        <div class="table-tools bb-tools">
+          <div class="seg" id="glSeg"></div>
+          <input id="glQ" type="search" placeholder="Cari istilah…" aria-label="Cari istilah">
+        </div>
+        <div id="glList" class="bb-gl"></div>
+      </section>
+
+      <!-- ===================================================== SUMBER -->
+      <section class="page" id="sumber" data-part="Appendix" data-short="Sumber &amp; batasan" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Appendix</p>
+          <h1>Sumber dan batasan</h1>
+        </header>
+        <h2 class="h-sec">Sumber utama</h2>
+        <p>Angka di tabel dan gambar situs ini diberi baris "Sumber" yang menunjuk ke daftar ini. Klik nomor sumber untuk melompat ke sini.</p>
+        <ol class="bb-src-list" id="srcList"></ol>
+        <h2 class="h-sec">Batasan</h2>
+        <ul class="tight">
+          <li>Kode 8 digit dicocokkan dengan BTKI 2022 (termasuk perubahan sampai PMK 62/2025). Pos tarif 72.02 tidak berubah dalam perubahan tersebut.</li>
+          <li>Teks catatan dan Explanatory Notes diringkas dengan bahasa sendiri; bunyi resmi ada di BTKI dan publikasi WCO.</li>
+          <li>Komposisi kelas produk diambil dari tabel standar yang dikutip dalam Gasik dkk. (2020) dan Handbook of Ferroalloys (2013). Standar Indonesia, Tiongkok, atau kontrak dagang bisa memakai kelas lain.</li>
+          <li>Suhu, kadar, dan angka proses adalah kisaran umum untuk belajar; pabrik nyata bisa berbeda.</li>
+          <li>Ketentuan ekspor-impor (larangan/pembatasan, bea keluar, izin) tidak dibahas dan tidak mengubah kode HS barang.</li>
+        </ul>
+      </section>
+
+      <section class="page" id="ketentuan" data-part="Appendix" data-short="Ketentuan &amp; penafian" hidden>
+        <header class="page-head">
+          <p class="eyebrow">Appendix</p>
+          <h1>Ketentuan dan penafian</h1>
+        </header>
+        <p>Materi ini edukasi umum, disajikan apa adanya tanpa jaminan. Isinya bukan penetapan klasifikasi barang, bukan keputusan instansi mana pun, dan bukan nasihat hukum, kepabeanan, teknis, atau bisnis. Klasifikasi akhir bergantung pada identifikasi barang dan peraturan yang berlaku pada saat itu.</p>
+        <p>Situs disusun dengan bantuan AI dan perlu ditelaah sebelum digunakan. Penggunaan isinya menjadi tanggung jawab masing-masing pengguna.</p>
+        <p>© 2026 Penyusun. Hak cipta dilindungi. Isi boleh dibaca dan dikutip sebagian kecil untuk pendidikan dengan menyebut sumber.</p>
+      </section>
+
+      <nav class="pager" id="pager" aria-label="Bab sebelumnya dan berikutnya"></nav>
+      <footer class="footer"><p>Terakhir diperbarui Desember 2026. © 2026 Penyusun. Materi edukasi, bukan nasihat atau penetapan resmi.</p></footer>
+    </main>
+  </div>
+
+  <dialog id="detail" class="detail" aria-labelledby="dTitle">
+    <form method="dialog" class="detail-close"><button aria-label="Tutup">✕</button></form>
+    <div id="detailBody"></div>
+  </dialog>
+
+  <div id="tipLayer" class="tip-layer"></div>
+
+  <script src="assets/js/fa-data.js?v=1"></script>
+  <script src="assets/js/fa-app.js?v=1"></script>
+  <script src="assets/js/fa-dokumen.js?v=1"></script>
+</body>
+</html>
