@@ -3,7 +3,8 @@
    Klaster, produk, proses, alur pohon industri, Kamus HS,
    glosarium, uji laboratorium, mutu khas, peta pikiran.
    Kode HS: analisis penyusun untuk belajar (BTKI 2022,
-   PMK 26/2022 jo. PMK 10/2024 jo. PMK 62/2025).
+   PMK 26/2022 jo. PMK 10/2024 jo. PMK 62/2025
+   jo. PMK 50/2026).
    ========================================================= */
 (function () {
   "use strict";
@@ -53,7 +54,7 @@
     ["femn_lc", "FeMn karbon rendah", "LC FeMn, low-carbon ferromanganese", "mn", "7202.19.00", "FeMn dengan Mn ≥ 85 % dan C ≤ 0,5 %, dibuat secara silikotermik dari silikomangan dan bijih kaya mangan.", "Baja tahan karat seri 200, baja karbon sangat rendah, kawat las.", "Fero-mangan dengan C ≤ 2 % → 7202.19.00."],
     ["simn", "Silikomangan", "SiMn, ferro-silico-manganese, FeSiMn", "mn", "7202.30.00", "Paduan Fe-Mn-Si dengan Mn ±60–68 % dan Si ±10–35 % (kelas umum SiMn17: Si 15–20 %).", "Deoksidator gabungan Mn dan Si untuk baja tulangan dan baja konstruksi; reduktor FeMn karbon rendah.", "Mn > 30 % dan Si > 8 % → dua unsur melewati batas → terner Fe-Si-Mn (Catatan Subpos 2) → 7202.30.00."],
     ["briket_simn", "Briket halus SiMn", "SiMn fines briquette, brex", "mn", "7202.30.00", "Butiran halus silikomangan yang dipadatkan dengan pengikat (semen atau pengikat lain) menjadi briket.", "Memanfaatkan halus sisa pemecahan; dimasukkan ke ladle baja.", "EN 72.02: paduan fero yang dihaluskan lalu diaglomerasi dengan pengikat tetap pos 72.02; subpos mengikuti komposisi paduannya."],
-    ["spiegel", "Besi cermin", "spiegeleisen", "mn", "7201.50.00", "Besi kasar berkadar mangan 6–30 % dengan karbon > 2 %. Patahannya berkilau seperti cermin.", "Deoksidasi dan rekarburasi baja.", "Catatan 1(b) Bab 72: Mn > 6 % tetapi ≤ 30 % dan selebihnya seperti besi pig → 7201.50.00. Belum paduan fero karena Mn ≤ 30 %."],
+    ["spiegel", "Besi cermin", "spiegeleisen", "mn", "7201.50.00", "Paduan besi karbon dengan mangan lebih dari 6 % sampai 30 % dan karbon > 2 %. Patahannya berkilau seperti cermin.", "Deoksidasi dan rekarburasi baja.", "Catatan 1(b) Bab 72: Mn > 6 % tetapi ≤ 30 % dan selebihnya seperti besi pig → 7201.50.00. Belum paduan fero karena Mn ≤ 30 %."],
     ["mn_logam", "Mangan logam elektrolitik", "electrolytic manganese metal, EMM", "mn", "8111.00.90", "Mangan dengan kemurnian ≥ 99,7 %, diendapkan di katoda dari larutan mangan sulfat.", "Baja tahan karat seri 200, paduan aluminium, baja khusus.", "Fe < 4 % → bukan paduan fero; mangan tidak ditempa → 8111.00.90 (skrapnya 8111.00.10)."],
 
     // ---- silikon
@@ -76,7 +77,7 @@
     ["cr_logam", "Kromium logam", "chromium metal, aluminothermic chromium", "cr", "8112.21.00", "Kromium ±97–99 % yang dibuat secara aluminotermik dari kromium oksida.", "Superalloy nikel, paduan aluminium dan tembaga, pelapisan.", "Fe < 4 % → bukan paduan fero; kromium tidak ditempa dan bubuk → 8112.21.00."],
 
     // ---- nikel
-    ["npi_bf", "NPI kadar rendah", "nickel pig iron Ni rendah, NPI tanur tiup", "ni", "7201.50.00", "Besi kasar mengandung nikel dari tanur tiup kecil berbahan bijih laterit limonit. Karbon tinggi, nikel di bawah 10 %.", "Bahan baku baja tahan karat seri 200/300.", "C > 2 % dan unsur lain (termasuk Ni) total ≤ 10 % → besi pig (Catatan 1(a)). Ni > 0,3 % → besi pig paduan (Catatan Subpos 1(a)) → 7201.50.00."],
+    ["npi_bf", "NPI kadar rendah", "nickel pig iron Ni rendah, NPI tanur tiup", "ni", "7201.50.00", "Besi kasar mengandung nikel dari tanur tiup kecil berbahan bijih laterit limonit. Karbon tinggi, nikel di bawah 10 %.", "Bahan baku baja tahan karat seri 200/300.", "C > 2 %, Cr ≤ 10 %, Mn ≤ 6 %, P ≤ 3 %, Si ≤ 8 %, dan unsur lain (termasuk Ni) total ≤ 10 % → besi pig (Catatan 1(a)). Ni > 0,3 % → besi pig paduan (Catatan Subpos 1(a)) → 7201.50.00."],
     ["npi_rkef", "NPI kadar tinggi", "nickel pig iron Ni > 10 %, NPI RKEF", "ni", "7202.60.00", "Paduan besi-nikel dari tanur listrik RKEF dengan Ni lebih dari 10 %, karbon dan silikon beberapa persen.", "Bahan baku utama baja tahan karat; bahan nikel matte.", "Fe ≥ 4 % dan Ni > 10 % → 'unsur lain' melebihi 10 % → paduan fero. Hanya Ni yang melewati batas → biner fero-nikel → 7202.60.00. Nama 'pig iron' tidak menentukan pos."],
     ["feni", "Feronikel", "ferronickel, FeNi20–40, feronikel granul", "ni", "7202.60.00", "Paduan besi-nikel yang sudah dimurnikan (belerang, fosfor, silikon diturunkan), biasanya Ni 15–40 %, dicor menjadi ingot atau granul.", "Penambah nikel baja tahan karat dan baja paduan.", "EN 75.01: feronikel murni dipakai hampir semata-mata di industri baja → paduan fero 7202.60.00 (dengan syarat Catatan 1(c))."],
     ["feni_kasar", "Feronikel kasar", "crude ferronickel, feronikel belum dimurnikan", "ni", "7501.20.00", "Feronikel langsung dari tanur yang masih tinggi belerang (0,5 % atau lebih), fosfor, dan pengotor lain.", "Harus dimurnikan dulu sebelum dipakai di pabrik baja.", "EN 75.01 butir (2)(ii): feronikel tak murni yang belum dapat dipakai sebagai bahan paduan baja tanpa pemurnian → produk antara metalurgi nikel 7501.20.00."],
@@ -100,8 +101,8 @@
     ["slag_mn", "Terak FeMn kaya MnO", "high-MnO slag, terak mangan", "samping", "2619.00.00", "Terak dari peleburan FeMn karbon tinggi cara 'tanpa fluks' yang masih mengandung MnO cukup tinggi.", "Bahan baku silikomangan (mangan didaur ulang).", "Analisis penyusun: terak dari pembuatan paduan fero diperlakukan sebagai terak pembuatan besi/baja → 2619.00.00. Perlu kajian bila diperdagangkan sebagai sumber mangan."],
     ["ni_slag_gran", "Terak nikel granulasi", "granulated nickel slag, pasir terak", "samping", "2618.00.00", "Terak nikel cair yang disemprot air sehingga menjadi butiran seperti pasir.", "Pasir pengganti, bahan semen, beton.", "Terak butiran (pasir terak) dari industri pembuatan besi atau baja → 2618.00.00 (analisis penyusun, lihat terak nikel)."],
     ["mikrosilika", "Mikrosilika", "silica fume, microsilica", "samping", "2811.22.10", "Debu SiO2 amorf sangat halus (±0,1–0,2 µm) yang ditangkap filter tungku FeSi dan silikon logam.", "Bahan tambah beton mutu tinggi, refraktori.", "Analisis penyusun: silikon dioksida dalam bentuk bubuk → 2811.22.10. Bila dinilai sebagai residu/debu tanpa pengolahan, pos 26.21 bisa dikaji."],
-    ["billet", "Billet baja karbon", "billet, baja bukan paduan", "samping", "7207.11.00", "Produk setengah jadi baja bukan paduan berpenampang bujur sangkar, hasil cor kontinu.", "Dicanai menjadi besi beton dan kawat.", "Baja bukan paduan setengah jadi, penampang empat persegi panjang dengan lebar < 2× tebal → 7207.11.00."],
-    ["baja_paduan", "Ingot baja paduan", "alloy steel ingot", "samping", "7224.10.00", "Baja paduan lain (bukan tahan karat) yang mengandung Mo, V, Nb, Ti, Cr melebihi batas Catatan 1(f) Bab 72.", "Baja perkakas, baja HSLA, baja pegas.", "Ingot dan bentuk asal baja paduan lainnya → 7224.10.00."]
+    ["billet", "Billet baja karbon", "billet, baja bukan paduan", "samping", "7207.11.00", "Produk setengah jadi baja bukan paduan berpenampang bujur sangkar, hasil cor kontinu; untuk baja tulangan umumnya C < 0,25 %.", "Dicanai menjadi besi beton dan kawat.", "Baja bukan paduan setengah jadi dengan C < 0,25 %, penampang empat persegi panjang (termasuk bujur sangkar) dengan lebar < 2× tebal → 7207.11.00. Bila C ≥ 0,25 % → 7207.20."],
+    ["baja_paduan", "Ingot baja paduan", "alloy steel ingot", "samping", "7224.10.00", "Baja paduan lainnya (bukan baja stainless) yang mengandung Mo, V, Nb, Ti, Cr sama dengan atau di atas batas Catatan 1(f) Bab 72.", "Baja perkakas, baja HSLA, baja pegas.", "Ingot dan bentuk asal baja paduan lainnya → 7224.10.00."]
   ];
 
   const items = {};
@@ -113,7 +114,7 @@
     p_sinter: { n: "Sintering bijih", t: "±1.100–1.300 °C", d: "Bijih halus dicampur kokas halus lalu dibakar di mesin sinter sehingga butirannya melekat menjadi bongkah berpori.", why: "Tanur busur terendam tidak tahan muatan halus: gas tersumbat dan terjadi letupan.", out: "Bijih yang diaglomerasi tetap di Bab 26." },
     p_saf: { n: "Peleburan karbotermik (tanur busur terendam)", t: "±1.500–2.000 °C · reduktor karbon", d: "Bijih, reduktor karbon, dan fluks dimasukkan dari atas. Elektroda karbon terbenam di dalam muatan; arus listrik memanaskannya sampai oksida logam direduksi karbon menjadi logam cair dan gas CO. Logam dan terak dikeluarkan berkala lewat lubang tap.", why: "Cara paling ekonomis mereduksi oksida yang sangat stabil (SiO2, Cr2O3, MnO) dalam jumlah besar.", out: "Bijih (Bab 26) → paduan fero (72.02) atau silikon (28.04): terjadi reaksi kimia dan terbentuk paduan baru. Subpos mengikuti komposisi hasil." },
     p_tiup: { n: "Tanur tiup (blast furnace)", t: "±1.500 °C · kokas + udara panas", d: "Bijih dan kokas diisikan dari puncak, udara panas ditiupkan dari bawah. Kokas terbakar menjadi CO yang mereduksi bijih; logam cair jenuh karbon menetes ke dasar.", why: "Murah untuk bijih besi kaya; tetapi hanya menghasilkan logam berkarbon tinggi dan tidak bisa membuat paduan rendah karbon.", out: "Hasilnya umumnya 72.01 (besi pig, besi cermin) selama memenuhi Catatan 1(a)/(b) Bab 72." },
-    p_rkef: { n: "RKEF (rotary kiln–electric furnace)", t: "kiln ±800–1.000 °C → tanur listrik ±1.500–1.600 °C", d: "Bijih laterit dikeringkan, lalu di rotary kiln dikalsinasi dan direduksi sebagian dengan batubara. Kalsin panas langsung dimasukkan ke tanur listrik; feronikel/NPI cair dan terak dipisahkan.", why: "Bijih laterit berkadar Ni rendah (1–3 %) dan basah; panas kiln menghemat listrik tanur.", out: "Kadar Ni produk menentukan pos: Ni ≤ 10 % dengan C > 2 % → 7201.50; Ni > 10 % → 7202.60; belerang ≥ 0,5 % dan belum dimurnikan → 7501.20." },
+    p_rkef: { n: "RKEF (rotary kiln–electric furnace)", t: "kiln ±800–1.000 °C → tanur listrik ±1.500–1.600 °C", d: "Bijih laterit dikeringkan, lalu di rotary kiln dikalsinasi dan direduksi sebagian dengan batubara. Kalsin panas langsung dimasukkan ke tanur listrik; feronikel/NPI cair dan terak dipisahkan.", why: "Bijih laterit berkadar Ni rendah (1–3 %) dan basah; panas kiln menghemat listrik tanur.", out: "Kadar Ni produk menentukan pos: C > 2 % dan Ni serta unsur lain dalam batas besi pig (total ≤ 10 %) → 7201.50; Ni > 10 % dan hanya Ni yang lewat batas → 7202.60; belerang ≥ 0,5 % dan belum dimurnikan → 7501.20." },
     p_mor: { n: "Pemurnian oksigen (dekarburisasi)", t: "±1.600–1.750 °C · hembusan O2", d: "Oksigen dihembuskan ke paduan karbon tinggi yang masih cair (mis. proses MOR untuk FeMn) sehingga karbon terbakar menjadi CO.", why: "Membuat kelas karbon sedang tanpa harus melebur ulang dari bijih.", out: "Karbon turun melewati batas subpos: FeMn 2 % (7202.11 → 7202.19), FeCr 4 % (7202.41 → 7202.49). Pos tetap 72.02." },
     p_silikoterm: { n: "Reduksi silikotermik", t: "±1.600–1.700 °C · Si sebagai reduktor", d: "Paduan kaya silikon (silikomangan, silikokromium) cair mereaksikan MnO atau Cr2O3 dari bijih dan kapur di tanur busur rafinasi. Silikon menjadi SiO2 di terak, mangan/kromium masuk ke logam.", why: "Satu-satunya jalan ekonomis membuat FeMn dan FeCr berkarbon sangat rendah; karbon tidak dipakai sama sekali.", out: "Tetap 72.02; berpindah ke subpos karbon rendah (7202.19, 7202.49)." },
     p_alumino: { n: "Reduksi aluminotermik", t: "±2.100–2.500 °C dari panas reaksi sendiri", d: "Oksida logam dicampur bubuk aluminium (dan kadang ferosilikon serta oksida besi) di bejana berlapis refraktori, lalu dinyalakan. Reaksinya sangat eksotermik sehingga semuanya mencair; logam turun ke dasar, terak alumina di atas.", why: "Dapat mereduksi oksida yang sulit direduksi karbon dan menghasilkan paduan rendah karbon tanpa tanur listrik.", out: "Oksida (Bab 26/28) → paduan fero (7202.70, 7202.92, 7202.93, 7202.99) atau logam (Bab 81)." },
@@ -285,15 +286,15 @@
     "7204.41.00": "Skrap bentuk gram, serutan, kepingan, sisa gilingan, kikiran, potongan",
     "7204.49.00": "Sisa dan skrap besi atau baja lainnya",
     "7204.50.00": "Ingot hasil peleburan kembali skrap",
-    "72.05": "Butir dan bubuk, dari besi pig, besi cermin, besi atau baja (tidak termasuk paduan fero)",
+    "72.05": "Butir dan bubuk, dari besi pig, besi cermin (spiegeleisen), besi atau baja (paduan fero tidak termasuk di sini)",
     "72.07": "Produk setengah jadi dari besi atau baja bukan paduan",
-    "7207.11.00": "Setengah jadi baja bukan paduan, penampang empat persegi panjang, lebar kurang dari 2× tebal",
-    "72.18": "Baja tahan karat dalam bentuk ingot atau bentuk asal lainnya; produk setengah jadi",
-    "7218.91.00": "Setengah jadi baja tahan karat, penampang empat persegi panjang (selain bujur sangkar)",
+    "7207.11.00": "Setengah jadi baja bukan paduan, C < 0,25 %, penampang empat persegi panjang (termasuk bujur sangkar), lebar kurang dari 2× tebal",
+    "72.18": "Baja stainless berbentuk ingot atau bentuk asal lainnya; produk setengah jadi dari baja stainless",
+    "7218.91.00": "Setengah jadi baja stainless, penampang empat persegi panjang (selain bujur sangkar)",
     "72.24": "Baja paduan lainnya dalam bentuk ingot atau bentuk asal lainnya; produk setengah jadi",
     "7224.10.00": "Baja paduan lainnya: ingot dan bentuk asal lainnya",
     "74": "Tembaga dan barang daripadanya",
-    "74.03": "Tembaga murni dan paduan tembaga, tidak ditempa",
+    "74.03": "Tembaga dimurnikan dan paduan tembaga, tidak ditempa",
     "7403.29.00": "Paduan tembaga lainnya (selain paduan utama dari pos 74.05)",
     "74.05": "Paduan utama (master alloy) dari tembaga",
     "7405.00.00": "Paduan utama dari tembaga",
@@ -334,37 +335,38 @@
      t istilah, a nama lain (dipisah |), c kategori, d definisi */
   const glos = [
     // dasar
-    ["Paduan fero", "ferroalloy|ferro-alloy|ferroalloys|paduan besi", "Dasar", "Paduan besi dengan satu atau lebih unsur dalam kadar tinggi (Mn, Si, Cr, Ni, Mo, V, dll.) yang dipakai sebagai bahan tambahan pembuatan baja dan paduan lain, atau sebagai deoksidator dan desulfurisator. Definisi hukumnya ada di Catatan 1(c) Bab 72."],
-    ["Besi pig", "pig iron|besi kasar", "Dasar", "Paduan besi-karbon yang tidak dapat ditempa secara berguna, C > 2 %, dengan unsur lain dalam batas Catatan 1(a) Bab 72 (Cr ≤ 10 %, Mn ≤ 6 %, P ≤ 3 %, Si ≤ 8 %, unsur lain total ≤ 10 %)."],
+    ["Paduan fero", "ferroalloy|ferro-alloy|ferroalloys|paduan besi", "Dasar", "Paduan besi dengan satu atau lebih unsur dalam kadar tinggi (Mn, Si, Cr, Ni, Mo, V, dll.) yang dipakai sebagai bahan tambahan pembuatan baja dan paduan lain, atau sebagai deoksidator dan desulfurisator. Definisi hukumnya ada di Catatan 1(c) Bab 72; di Catatan 5 Bagian XV BTKI menyebutnya 'paduan besi'."],
+    ["Besi pig", "pig iron|besi kasar", "Dasar", "Istilah BTKI untuk pig iron. Paduan besi karbon yang tidak digunakan sebagai bahan yang dapat ditempa, C > 2 %, dengan unsur lain dalam batas Catatan 1(a) Bab 72 (Cr ≤ 10 %, Mn ≤ 6 %, P ≤ 3 %, Si ≤ 8 %, unsur lain total ≤ 10 %)."],
     ["Besi pig paduan", "alloy pig iron", "Dasar", "Besi pig yang mengandung Cr > 0,2 %, Cu > 0,3 %, Ni > 0,3 %, atau Al/Mo/Ti/W/V > 0,1 % (Catatan Subpos 1(a) Bab 72). Pos tarifnya 7201.50.00."],
-    ["Besi cermin", "spiegeleisen", "Dasar", "Besi pig dengan Mn lebih dari 6 % tetapi tidak lebih dari 30 % (Catatan 1(b) Bab 72). Patahannya berkilau."],
-    ["Baja", "steel", "Dasar", "Bahan mengandung besi (selain pos 72.03) yang dapat ditempa secara berguna dan mengandung karbon 2 % atau kurang (Catatan 1(d) Bab 72)."],
-    ["Baja tahan karat", "stainless steel|baja stainless|stainless", "Dasar", "Baja paduan dengan C ≤ 1,2 % dan Cr ≥ 10,5 % (Catatan 1(e) Bab 72)."],
+    ["Besi cermin", "spiegeleisen", "Dasar", "Paduan besi karbon dengan Mn lebih dari 6 % tetapi tidak lebih dari 30 % yang selain itu memenuhi syarat besi pig (Catatan 1(b) Bab 72). Bukan besi pig karena Mn > 6 %, tetapi masuk pos yang sama (7201.50). Patahannya berkilau."],
+    ["Paduan besi karbon", "paduan besi-karbon|iron-carbon alloy|iron-carbon alloys", "Dasar", "Paduan besi dengan karbon sebagai unsur pembentuk utama. Catatan 1(a) dan 1(b) Bab 72 memakai frasa ini untuk besi pig dan besi cermin (C > 2 %); keduanya bukan paduan fero."],
+    ["Baja", "steel", "Dasar", "Bahan mengandung besi (selain pos 72.03) yang dapat digunakan sebagai bahan yang dapat ditempa dan mengandung karbon 2 % atau kurang (Catatan 1(d) Bab 72). Tipe tertentu dalam bentuk tuangan tetap baja walau tidak dapat ditempa; baja kromium boleh berkarbon lebih tinggi."],
+    ["Baja tahan karat", "stainless steel|baja stainless|stainless", "Dasar", "Di BTKI disebut 'baja stainless'. Baja paduan dengan C ≤ 1,2 % dan Cr ≥ 10,5 % menurut berat, dengan atau tanpa unsur lain (Catatan 1(e) Bab 72); pos 72.18–72.23."],
     ["Unsur pemimpin", "leading element|unsur utama", "Dasar", "Unsur yang menjadi alasan paduan fero dibuat, mis. Mn pada FeMn atau Cr pada FeCr. Kadarnya menentukan mutu dan harga."],
-    ["Unsur lainnya", "other elements", "HS", "Dalam Catatan 1(c) Bab 72: semua unsur selain besi, karbon, Cr, Mn, P, dan Si. Jumlahnya > 10 % sudah cukup menjadikan barang paduan fero; untuk Catatan Subpos 2, masing-masing harus > 10 % agar dihitung."],
+    ["Unsur lainnya", "other elements", "HS", "Dalam Catatan 1(c) Bab 72: semua unsur selain besi, karbon, Cr, Mn, P, dan Si. Bila Fe ≥ 4 % dan syarat bentuk serta penggunaan terpenuhi, jumlahnya > 10 % sudah cukup menjadikan barang paduan fero; untuk Catatan Subpos 2, masing-masing harus > 10 % agar dihitung."],
     ["Deoksidator", "deoksidasi|deoxidiser|de-oxidant", "Dasar", "Bahan yang mengikat oksigen terlarut di baja cair (mis. Si, Mn, Al, Ca) agar baja tidak berpori dan bersih dari oksida."],
     ["Desulfurisator", "desulfurisasi|de-sulphurising", "Dasar", "Bahan yang mengikat belerang di logam cair, mis. kalsium atau magnesium."],
     ["Nodulariser", "nodulator|nodularisasi", "Dasar", "Bahan (umumnya FeSiMg) yang membuat grafit di besi tuang berbentuk bulat sehingga besi menjadi ulet."],
-    ["Dapat ditempa secara berguna", "usefully malleable|mampu tempa", "HS", "Dapat dibentuk dengan ditempa, dicanai, atau ditarik untuk keperluan industri. Paduan fero dan besi pig umumnya tidak; baja dapat."],
-    ["Bentuk asal", "primary form|pig|blok|bongkah", "HS", "Bentuk kasar hasil peleburan: pig, blok, bongkah, granul, bubuk, hasil cor kontinu. Paduan fero hanya masuk 72.02 dalam bentuk-bentuk ini."],
-    ["Bubuk", "powder", "HS", "Catatan 8(b) Bagian XV: produk yang 90 % atau lebih lolos ayakan 1 mm."],
-    ["Butir", "granules|granul", "HS", "Catatan 1(h) Bab 72: kurang dari 90 % lolos ayakan 1 mm dan 90 % atau lebih lolos ayakan 5 mm."],
+    ["Dapat ditempa secara berguna", "usefully malleable|mampu tempa", "HS", "Terjemahan 'usefully malleable'; BTKI menulisnya 'digunakan sebagai bahan yang dapat ditempa'. Artinya dapat dibentuk dengan ditempa, dicanai, atau ditarik untuk keperluan industri. Besi pig dan paduan fero umumnya tidak; baja dapat, kecuali tipe tertentu dalam bentuk tuangan."],
+    ["Bentuk asal", "primary form|pig|blok|bongkah", "HS", "Istilah BTKI untuk primary forms: pig, blok, bongkah, dan bentuk kasar semacam itu hasil peleburan. Catatan 1(c) Bab 72 menyebut bentuk asal ini bersama bentuk hasil penuangan kontinyu, butir, dan bubuk (diaglomerasi maupun tidak). Paduan yang sudah dibentuk menjadi barang tidak memenuhi definisi paduan fero."],
+    ["Bubuk", "powder", "HS", "Catatan 8(b) Bagian XV: produk yang 90 % atau lebih menurut berat lolos ayakan dengan ukuran lubang 1 mm."],
+    ["Butir", "granules|granul", "HS", "Catatan 1(h) Bab 72: produk yang kurang dari 90 % menurut berat lolos ayakan 1 mm dan 90 % atau lebih lolos ayakan 5 mm. Potongan yang lebih kasar (mis. 10–50 mm) adalah bongkah, bukan butir."],
     ["Logam tidak mulia", "base metal|base metals", "HS", "Catatan 3 Bagian XV: besi dan baja, tembaga, nikel, aluminium, timbal, seng, timah, tungsten, molibdenum, tantalum, magnesium, kobalt, bismut, kadmium, titanium, zirkonium, antimon, mangan, berilium, kromium, germanium, vanadium, galium, hafnium, indium, niobium, renium, talium."],
-    ["Paduan utama", "master alloy|ligatur", "Dasar", "Paduan kaya satu unsur yang ditambahkan ke logam lain (mis. Al-Ti, Cu-P). Paduan utama tembaga punya pos sendiri 74.05; paduan utama lain mengikuti Catatan 5 Bagian XV."],
-    ["Sermet", "cermet", "HS", "Campuran heterogen mikroskopis komponen logam dan keramik (Catatan 4 Bagian XV), pos 81.13."],
+    ["Paduan utama", "master alloy|ligatur", "Dasar", "Istilah BTKI untuk master alloy: paduan kaya satu unsur yang ditambahkan ke logam lain (mis. Al-Ti, Cu-P). Hanya paduan utama tembaga yang didefinisikan (Catatan 1(c) Bab 74: Cu > 10 % bersama unsur lain, tidak digunakan sebagai bahan yang dapat ditempa, dipakai dalam metalurgi logam tidak mengandung besi) dan punya pos sendiri 74.05; tembaga fosfida dengan P > 15 % masuk 28.53. Paduan utama logam lain mengikuti Catatan 5 Bagian XV."],
+    ["Sermet", "cermet", "HS", "Produk berisi kombinasi heterogen mikroskopis komponen metalik dan komponen keramik, termasuk karbida logam disinter (Catatan 4 Bagian XV); pos 81.13."],
     // HS
-    ["KUMHS", "Ketentuan Umum Menginterpretasi HS|GIR", "HS", "Enam aturan dasar klasifikasi. KUMHS 1: teks pos dan catatan; KUMHS 6: subpos dengan teks subpos dan catatan subpos."],
-    ["Catatan Subpos 2 Bab 72", "Catatan Subpos 2|Subheading Note 2|biner|terner|kuaterner", "HS", "Paduan fero dianggap biner bila hanya satu unsur paduan melebihi batas Catatan 1(c); terner bila dua; kuaterner bila tiga. 'Unsur lainnya' masing-masing harus > 10 % untuk dihitung."],
-    ["Catatan 1(a) Bab 72", "Catatan 1(a)|Note 1(a)", "HS", "Definisi besi pig: paduan besi-karbon yang tidak dapat ditempa secara berguna, C > 2 %, dan boleh mengandung unsur lain dalam batas Cr ≤ 10 %, Mn ≤ 6 %, P ≤ 3 %, Si ≤ 8 %, unsur lain total ≤ 10 %. Masuk pos 72.01."],
-    ["Catatan 1(b) Bab 72", "Catatan 1(b)|Note 1(b)", "HS", "Definisi besi cermin (spiegeleisen): paduan besi-karbon dengan Mn > 6 % tetapi ≤ 30 %, selebihnya memenuhi batas besi pig di Catatan 1(a). Masuk pos 72.01."],
-    ["Catatan 1(c) Bab 72", "Catatan 1(c)|Note 1(c)", "HS", "Definisi paduan fero: Fe ≥ 4 % dan salah satu dari Cr > 10 %, Mn > 30 %, P > 3 %, Si > 8 %, atau unsur lain total > 10 % (tidak termasuk karbon; Cu paling banyak 10 %). Harus dalam bentuk asal, granul, atau bubuk, lazim dipakai sebagai bahan tambahan, deoksidator, atau desulfurisator, dan umumnya tidak dapat ditempa secara berguna. Masuk pos 72.02."],
-    ["Catatan 1(d) Bab 72", "Catatan 1(d)|Note 1(d)", "HS", "Definisi baja: bahan besi (selain pos 72.03) yang dapat ditempa secara berguna, kecuali beberapa jenis hasil cor, dan mengandung C ≤ 2 %. Baja krom boleh berkarbon lebih tinggi."],
-    ["Catatan 1(e) Bab 72", "Catatan 1(e)|Note 1(e)", "HS", "Definisi baja tahan karat: baja paduan dengan C ≤ 1,2 % dan Cr ≥ 10,5 %, dengan atau tanpa unsur lain. Masuk pos 72.18–72.23."],
-    ["Catatan 1(f) Bab 72", "Catatan 1(f)|Note 1(f)", "HS", "Definisi baja paduan lain: baja yang bukan baja tahan karat tetapi mengandung paling sedikit satu unsur di atas batas, mis. Mn ≥ 1,65 %, Si ≥ 0,6 %, Cr ≥ 0,3 %, Ni ≥ 0,3 %, Mo ≥ 0,08 %, V ≥ 0,1 %, Ti ≥ 0,05 %, Nb ≥ 0,06 %, B ≥ 0,0008 %. Masuk pos 72.24–72.29."],
-    ["Catatan 1(h) Bab 72", "Catatan 1(h)|Note 1(h)", "HS", "Definisi butir (granul): kurang dari 90 % berat lolos ayakan 1 mm dan 90 % berat atau lebih lolos ayakan 5 mm."],
-    ["Catatan Subpos 1(a) Bab 72", "Catatan Subpos 1(a)|Catatan Subpos 1|Subheading Note 1(a)", "HS", "Definisi besi pig paduan: besi pig yang mengandung satu atau lebih dari Cr > 0,2 %, Cu > 0,3 %, Ni > 0,3 %, atau Al, Mo, Ti, W, V masing-masing > 0,1 %. Pos tarifnya 7201.50.00."],
-    ["Catatan 5 Bagian XV", "Catatan 5(a) Bagian XV|Catatan 5(b) Bagian XV|Note 5 Section XV", "HS", "Aturan paduan logam tidak mulia (selain paduan fero dan paduan utama): (a) paduan diklasifikasikan sebagai paduan logam yang paling dominan menurut berat; (b) paduan logam Bagian XV dengan unsur di luar Bagian XV tetap dianggap paduan logam Bagian XV bila berat total logamnya sama dengan atau lebih dari berat unsur lainnya. Inilah yang dipakai bila Fe < 4 %."],
-    ["Catatan 8(b) Bagian XV", "Note 8(b) Section XV", "HS", "Definisi bubuk: produk yang 90 % berat atau lebih lolos ayakan 1 mm."],
+    ["KUMHS", "Ketentuan Umum Menginterpretasi HS|GIR", "HS", "Ketentuan Umum Menginterpretasi Harmonized System: enam aturan dasar klasifikasi. KUMHS 1: teks pos dan catatan; KUMHS 6: subpos dengan teks subpos dan catatan subpos."],
+    ["Catatan Subpos 2 Bab 72", "Catatan Subpos 2|Subheading Note 2|biner|terner|kuaterner", "HS", "Untuk subpos 72.02: paduan fero dianggap biner (BTKI: 'pasangan') dan masuk subpos yang relevan, bila ada, bila hanya satu unsur paduannya melebihi persentase minimum Catatan 1(c); dengan analogi dianggap terner atau kuaterner (BTKI: 'bersusun tiga atau empat') bila dua atau tiga unsur melebihinya. 'Unsur lainnya' yang tidak dirinci di Catatan 1(c) masing-masing harus melebihi 10 % menurut berat."],
+    ["Catatan 1(a) Bab 72", "Catatan 1(a)|Note 1(a)", "HS", "Definisi besi pig: paduan besi karbon yang tidak digunakan sebagai bahan yang dapat ditempa, mengandung karbon lebih dari 2 % menurut berat, dan boleh mengandung satu atau lebih unsur lain dengan batas: kromium tidak lebih dari 10 %, mangan tidak lebih dari 6 %, fosfor tidak lebih dari 3 %, silikon tidak lebih dari 8 %, dan unsur lainnya jumlah total tidak lebih dari 10 %. Pos 72.01."],
+    ["Catatan 1(b) Bab 72", "Catatan 1(b)|Note 1(b)", "HS", "Definisi besi cermin (spiegeleisen): paduan besi karbon yang mengandung mangan lebih dari 6 % tetapi tidak lebih dari 30 % menurut berat dan selain itu sesuai dengan spesifikasi besi pig di Catatan 1(a). Pos 72.01, subpos 7201.50."],
+    ["Catatan 1(c) Bab 72", "Catatan 1(c)|Note 1(c)", "HS", "Definisi paduan fero: paduan dalam bentuk pig, blok, bongkah atau bentuk asal semacam itu, bentuk hasil penuangan kontinyu, dan juga bentuk butir atau bubuk (diaglomerasi maupun tidak); biasanya digunakan sebagai tambahan dalam pembuatan paduan lain atau sebagai de-oksidan, de-sulfurisasi, atau keperluan semacam itu dalam metalurgi besi; umumnya tidak digunakan sebagai bahan yang dapat ditempa; mengandung besi 4 % atau lebih menurut berat dan satu atau lebih dari: kromium lebih dari 10 %, mangan lebih dari 30 %, fosfor lebih dari 3 %, silikon lebih dari 8 %, atau unsur lainnya jumlah total lebih dari 10 % (tidak termasuk karbon; tembaga paling banyak 10 %). Pos 72.02."],
+    ["Catatan 1(d) Bab 72", "Catatan 1(d)|Note 1(d)", "HS", "Definisi baja: bahan mengandung besi selain yang dimaksud dalam pos 72.03 yang dapat digunakan sebagai bahan yang dapat ditempa dan mengandung karbon 2 % atau kurang menurut berat. Tipe tertentu yang dihasilkan dalam bentuk tuangan dikecualikan dari syarat dapat ditempa (tetap baja). Baja kromium boleh mengandung karbon lebih tinggi."],
+    ["Catatan 1(e) Bab 72", "Catatan 1(e)|Note 1(e)", "HS", "Definisi baja stainless (istilah BTKI; di situs ini juga disebut baja tahan karat): baja paduan yang mengandung karbon 1,2 % atau kurang dan kromium 10,5 % atau lebih menurut berat, dengan atau tanpa unsur lainnya. Pos 72.18–72.23."],
+    ["Catatan 1(f) Bab 72", "Catatan 1(f)|Note 1(f)", "HS", "Definisi baja paduan lainnya: baja yang tidak memenuhi definisi baja stainless dan mengandung satu atau lebih unsur berikut sebanyak atau lebih dari: Al 0,3 %, B 0,0008 %, Cr 0,3 %, Co 0,3 %, Cu 0,4 %, Pb 0,4 %, Mn 1,65 %, Mo 0,08 %, Ni 0,3 %, Nb 0,06 %, Si 0,6 %, Ti 0,05 %, W 0,3 %, V 0,1 %, Zr 0,05 %, atau unsur lainnya 0,1 % masing-masing (kecuali belerang, fosfor, karbon, dan nitrogen). Pos 72.24–72.29."],
+    ["Catatan 1(h) Bab 72", "Catatan 1(h)|Note 1(h)", "HS", "Definisi butir (granul): produk yang kurang dari 90 % menurut berat lolos ayakan dengan ukuran lubang 1 mm dan 90 % atau lebih menurut berat lolos ayakan dengan ukuran lubang 5 mm."],
+    ["Catatan Subpos 1(a) Bab 72", "Catatan Subpos 1(a)|Catatan Subpos 1|Subheading Note 1(a)", "HS", "Definisi besi pig paduan: besi pig yang mengandung satu atau lebih unsur berikut menurut berat: kromium lebih dari 0,2 %, tembaga lebih dari 0,3 %, nikel lebih dari 0,3 %, atau lebih dari 0,1 % salah satu dari aluminium, molibdenum, titanium, tungsten (wolfram), vanadium. Pos tarifnya 7201.50.00 (bersama besi cermin)."],
+    ["Catatan 5 Bagian XV", "Catatan 5(a) Bagian XV|Catatan 5(b) Bagian XV|Note 5 Section XV", "HS", "Pengklasifikasian paduan, selain paduan besi (paduan fero, Bab 72) dan paduan utama (Bab 74): (a) paduan logam tidak mulia diklasifikasikan sebagai paduan dari logam yang beratnya melebihi berat setiap logam lainnya; (b) paduan logam tidak mulia Bagian XV dengan unsur di luar Bagian XV diperlakukan sebagai paduan logam Bagian XV bila berat total logam itu sama dengan atau melebihi berat total unsur lainnya; (c) 'paduan' meliputi campuran bubuk logam yang disinter, campuran heterogen hasil peleburan (selain sermet), dan senyawa intermetalik. Di situs ini dipakai antara lain untuk barang yang bukan paduan fero karena Fe < 4 %."],
+    ["Catatan 8(b) Bagian XV", "Note 8(b) Section XV", "HS", "Definisi bubuk: produk yang 90 % atau lebih menurut berat lolos ayakan dengan ukuran lubang 1 mm."],
     ["Pos", "heading", "HS", "Kode 4 digit HS (mis. 72.02)."],
     ["Subpos", "subheading", "HS", "Kode 6 digit HS (mis. 7202.41)."],
     ["Pos tarif", "tariff line|8 digit", "HS", "Kode 8 digit BTKI/AHTN (mis. 7202.41.00)."],
@@ -375,7 +377,7 @@
     // unsur
     ["Mangan", "Mn|manganese", "Unsur", "Logam keras dan rapuh. Di baja mengikat belerang (MnS), mendeoksidasi, dan menambah kekuatan. Hampir semua baja memakai mangan."],
     ["Silikon", "Si|silicon", "Unsur", "Unsur bukan logam (metaloid). Deoksidator kuat dan penambah kekuatan serta sifat magnet baja listrik; reduktor proses silikotermik."],
-    ["Kromium", "Cr|chromium|krom", "Unsur", "Logam yang membentuk lapisan oksida pelindung; ≥ 10,5 % membuat baja tahan karat."],
+    ["Kromium", "Cr|chromium|krom", "Unsur", "Logam yang membentuk lapisan oksida pelindung. Baja paduan dengan Cr ≥ 10,5 % dan C ≤ 1,2 % adalah baja stainless (Catatan 1(e) Bab 72)."],
     ["Nikel", "Ni|nickel", "Unsur", "Logam yang menstabilkan struktur austenit pada baja tahan karat seri 300 sehingga ulet dan tidak magnetik."],
     ["Molibdenum", "Mo|molybdenum", "Unsur", "Menambah ketahanan korosi sumuran dan kekuatan pada suhu tinggi."],
     ["Tungsten", "W|wolfram", "Unsur", "Logam dengan titik lebur tertinggi; membentuk karbida keras di baja kecepatan tinggi."],
@@ -390,7 +392,7 @@
     ["Kalsium", "Ca", "Unsur", "Logam alkali tanah (pos 28.05) yang mengikat oksigen dan belerang serta mengubah bentuk inklusi di baja."],
     ["Aluminium", "Al", "Unsur", "Deoksidator terkuat yang umum; reduktor proses aluminotermik."],
     // proses & alat
-    ["Tanur busur terendam", "submerged arc furnace|SAF|tanur busur listrik terendam|tungku busur terendam", "Tanur & alat", "Tanur listrik yang elektrodanya terbenam di dalam muatan; panas timbul dari busur dan tahanan muatan. Hampir semua paduan fero dibuat di sini."],
+    ["Tanur busur terendam", "submerged arc furnace|SAF|tanur busur listrik terendam|tungku busur terendam|tanur busur rendam", "Tanur & alat", "Tanur listrik yang elektrodanya terbenam di dalam muatan; panas timbul dari busur dan tahanan muatan. Sebagian besar tonase paduan fero (Mn, Si, Cr, Ni) dibuat di sini."],
     ["Elektroda Söderberg", "elektroda swapanggang|self-baking electrode", "Tanur & alat", "Elektroda karbon yang dibentuk dari pasta di dalam selongsong baja dan terpanggang sendiri oleh panas tanur."],
     ["Rotary kiln", "tanur putar|kiln", "Tanur & alat", "Silinder baja berlapis refraktori yang berputar miring untuk mengeringkan, mengkalsinasi, dan mereduksi sebagian bijih."],
     ["RKEF", "rotary kiln-electric furnace|rotary kiln–electric furnace", "Proses", "Rangkaian rotary kiln dan tanur listrik untuk melebur bijih nikel laterit menjadi feronikel atau NPI."],
@@ -399,7 +401,7 @@
     ["AOD", "argon oxygen decarburization|argon-oxygen decarburisation", "Proses", "Konverter yang meniupkan campuran oksigen-argon untuk membakar karbon baja tahan karat tanpa banyak kehilangan kromium."],
     ["Karbotermik", "carbothermic|reduksi karbotermik", "Proses", "Reduksi oksida logam dengan karbon; menghasilkan gas CO dan logam berkarbon."],
     ["Silikotermik", "silicothermic", "Proses", "Reduksi oksida logam dengan silikon (dari SiMn, FeSiCr, FeSi); menghasilkan logam rendah karbon."],
-    ["Aluminotermik", "aluminothermic|termit|thermit", "Proses", "Reduksi oksida logam dengan aluminium; sangat eksotermik sehingga tidak memerlukan listrik."],
+    ["Aluminotermik", "aluminothermic|termit|thermit", "Proses", "Reduksi oksida logam dengan aluminium; sangat eksotermik sehingga umumnya tidak memerlukan listrik (kadang dibantu tanur listrik)."],
     ["Metalotermik", "metallothermic", "Proses", "Istilah umum reduksi oksida dengan logam (Al, Si, Mg, Ca)."],
     ["Reduktor", "reducing agent|bahan pereduksi", "Proses", "Bahan yang mengambil oksigen dari oksida logam: karbon (kokas, batubara, arang), silikon, atau aluminium."],
     ["Fluks", "flux", "Proses", "Bahan (kapur, dolomit, fluorspar) yang ditambahkan agar terak mencair pada suhu yang diinginkan dan mengikat pengotor."],
@@ -420,7 +422,7 @@
     ["Mikrosilika", "silica fume|microsilica", "Produk", "Debu SiO2 amorf sangat halus dari tanur FeSi/Si."],
     ["Kokas", "coke", "Produk", "Padatan karbon berpori hasil karbonisasi batubara."],
     ["HSLA", "high strength low alloy|baja paduan rendah berkekuatan tinggi", "Produk", "Baja dengan mikropaduan (Nb, V, Ti) dalam jumlah sangat kecil untuk menaikkan kekuatan."],
-    ["Baja kecepatan tinggi", "high speed steel|HSS", "Produk", "Baja perkakas dengan W, Mo, V tinggi (Catatan Subpos 1(d) Bab 72)."],
+    ["Baja kecepatan tinggi", "high speed steel|HSS", "Produk", "BTKI memakai istilah 'high speed steel'. Baja paduan yang mengandung paling sedikit dua dari tiga unsur Mo, W, V dengan jumlah 7 % atau lebih, karbon 0,6 % atau lebih, dan kromium 3–6 % (Catatan Subpos 1(d) Bab 72)."],
     // mutu & uji
     ["Pemulihan unsur", "recovery|perolehan|rendemen paduan", "Mutu & uji", "Persentase unsur dari paduan fero yang benar-benar masuk ke baja (sisanya hilang ke terak atau teroksidasi)."],
     ["Ton dasar", "base ton", "Mutu & uji", "Satu ton paduan dengan kadar unsur pemimpin baku (mis. FeSi45 = 45 % Si) untuk membandingkan produksi dan harga."],
@@ -452,7 +454,7 @@
 
   /* ---------------- daftar sumber: [label singkat, rujukan lengkap, tautan] ---------------- */
   const src = {
-    btki: ["BTKI 2022", "Buku Tarif Kepabeanan Indonesia 2022 (PMK 26/2022 jo. PMK 10/2024 jo. PMK 62/2025): Catatan Bagian XV, Catatan Bab 72 dan Catatan Subpos Bab 72, pos 25.06–28.50, 36.06, 72.01–72.24, 74.05, 75.01–75.02, 76.01, 81.01–81.12.", ""],
+    btki: ["BTKI 2022", "Buku Tarif Kepabeanan Indonesia 2022 (PMK 26/PMK.010/2022 jo. PMK 10/2024 jo. PMK 62/2025 jo. PMK 50/2026): Catatan Bagian XV, Catatan Bab 72 dan Catatan Subpos Bab 72 (Lampiran II; Catatan Bab 72 dimuat ulang tanpa perubahan isi di PMK 62/2025), pos 25.06–28.50, 36.06, 72.01–72.24, 74.05, 75.01–75.02, 76.01, 81.01–81.12.", ""],
     wco: ["WCO EN 2022", "World Customs Organization, Explanatory Notes to the Harmonized System 2022: Ketentuan Umum Bagian XV (paduan logam tidak mulia), pos 72.01, 72.02, 72.05, 75.01.", ""],
     sen: ["AHTN SEN 2022", "ASEAN, Supplementary Explanatory Notes AHTN 2022, Bab 72 (tidak memuat catatan untuk pos 72.02).", ""],
     gasik20: ["Gasik dkk. 2020", "Gasik, M., Dashevskii, V., Bizhanov, A. (2020). Ferroalloys: Theory and Practice. Springer (Topics in Mining, Metallurgy and Materials Engineering).", "https://doi.org/10.1007/978-3-030-57502-1"],
@@ -511,7 +513,7 @@
       ["Karbotermik: tanur busur terendam"], ["Silikotermik: karbon rendah"], ["Aluminotermik: tanpa listrik"], ["RKEF: laterit → NPI/feronikel"], ["Tanur tiup: besi pig, besi cermin"]
     ], "pembuatan"],
     ["3. Batas Bab 72 (Catatan 1)", [
-      ["Besi pig · 72.01", [["C > 2 %"], ["Cr ≤ 10 · Mn ≤ 6 · P ≤ 3 · Si ≤ 8"], ["Unsur lain total ≤ 10 %"]]],
+      ["Besi pig · 72.01", [["C > 2 %; tidak dapat ditempa"], ["Cr ≤ 10 · Mn ≤ 6 · P ≤ 3 · Si ≤ 8"], ["Unsur lain total ≤ 10 %"]]],
       ["Besi cermin · 7201.50.00", [["Mn > 6 % s.d. 30 %"]]],
       ["Paduan fero · 72.02", [["Fe ≥ 4 %"], ["Cr > 10 · Mn > 30 · P > 3 · Si > 8"], ["atau unsur lain total > 10 %"], ["Cu maksimum 10 %"]]],
       ["Fe < 4 % → Bab 28 / 75 / 81"]

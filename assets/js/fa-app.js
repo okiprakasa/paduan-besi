@@ -558,7 +558,7 @@
     ["Mn", "Mangan", "Mengikat belerang (MnS) dan oksigen, menambah kekuatan dan kemampukerasan. Dipakai di hampir semua baja.", "> 30 %", ["femn_hc", "simn", "femn_lc"]],
     ["Si", "Silikon", "Deoksidator kuat, menambah kekuatan, dan memperbaiki sifat magnet baja listrik.", "> 8 %", ["fesi75", "fesi45", "simn"]],
     ["Cr", "Kromium", "Membentuk lapisan oksida pelindung: ≥ 10,5 % membuat baja tahan karat; juga menaikkan kekerasan.", "> 10 %", ["fecr_hc", "charge_chrome", "fecr_lc"]],
-    ["Ni", "Nikel", "Menstabilkan struktur austenit (baja tahan karat 300), menaikkan ketangguhan suhu rendah.", "unsur lain > 10 %", ["npi_rkef", "feni"]],
+    ["Ni", "Nikel", "Menstabilkan struktur austenit (baja tahan karat 300), menaikkan ketangguhan suhu rendah.", "unsur lain, total > 10 %", ["npi_rkef", "feni"]],
     ["Mo", "Molibdenum", "Tahan korosi sumuran dan kuat pada suhu tinggi.", "unsur lain > 10 %", ["femo"]],
     ["W", "Tungsten", "Karbida keras untuk baja kecepatan tinggi dan perkakas panas.", "unsur lain > 10 %", ["few"]],
     ["V", "Vanadium", "Karbida/nitrida halus: menghaluskan butir dan menaikkan kekuatan baja HSLA.", "unsur lain > 10 %", ["fev"]],
@@ -905,7 +905,7 @@
   /* warna bagan per jenis barang (dibaca dari kode HS), bukan per kotak */
   const JENIS = {
     bahan: { c: "#8b5e34", n: "Bahan baku & reduktor", d: "bijih, kokas, kapur, skrap" },
-    besi: { c: "#ea580c", n: "Besi kasar 72.01", d: "besi pig, besi cermin, NPI kadar rendah" },
+    besi: { c: "#ea580c", n: "Besi pig & besi cermin 72.01", d: "besi pig, besi cermin, NPI kadar rendah" },
     fero: { c: "#2563eb", n: "Paduan fero 72.02", d: "FeMn, FeSi, FeCr, FeNi, dst." },
     logam: { c: "#0d9488", n: "Logam & senyawa non-besi", d: "Bab 28, 36, 75, 81" },
     samping: { c: "#65a30d", n: "Terak & produk samping", d: "26.18–26.19, mikrosilika" },
@@ -1139,7 +1139,7 @@
     ["Fero-mangan dengan C 7 % dan Mn 78 % masuk subpos…", ["7202.11.00", "7202.19.00", "7202.30.00", "8111.00.90"], "Fero-mangan dengan karbon lebih dari 2 % → 7202.11.00."],
     ["Batas silikon yang memisahkan 7202.21 dan 7202.29 adalah…", ["Lebih dari 55 % Si", "Lebih dari 75 % Si", "Lebih dari 45 % Si", "Lebih dari 8 % Si"], "7202.21: fero-silikon mengandung silikon lebih dari 55 % menurut berat."],
     ["Batas karbon yang memisahkan 7202.41 dan 7202.49 adalah…", ["Lebih dari 4 % C", "Lebih dari 2 % C", "Lebih dari 6 % C", "Lebih dari 0,5 % C"], "7202.41: fero-kromium mengandung karbon lebih dari 4 %."],
-    ["Besi pig dengan Mn 20 % dan C 5 % (spiegeleisen) masuk…", ["7201.50.00", "7202.11.00", "7202.19.00", "7201.10.00"], "Catatan 1(b) Bab 72: Mn lebih dari 6 % tetapi tidak lebih dari 30 % → besi cermin, digabung dengan besi pig paduan di 7201.50."],
+    ["Paduan besi karbon dengan Mn 20 % dan C 5 % (besi cermin) masuk…", ["7201.50.00", "7202.11.00", "7202.19.00", "7201.10.00"], "Catatan 1(b) Bab 72: Mn lebih dari 6 % tetapi tidak lebih dari 30 % → besi cermin, digabung dengan besi pig paduan di 7201.50."],
     ["Feronikel kasar yang mengandung belerang 0,5 % atau lebih dan harus dimurnikan dulu masuk…", ["7501.20.00", "7202.60.00", "7201.50.00", "7502.20.00"], "EN 75.01: feronikel tak murni yang harus dimurnikan sebelum dipakai di industri baja → produk antara metalurgi nikel 7501.20."],
     ["Nickel pig iron (NPI) dari RKEF dengan Ni 12 % dan C 2,5 % umumnya masuk…", ["7202.60.00", "7201.50.00", "7501.20.00", "7502.10.00"], "Ni 12 % > 10 % membuat syarat 'unsur lain > 10 %' terpenuhi; satu-satunya unsur di atas batas adalah Ni → fero-nikel biner 7202.60."],
     ["Kalsium silisida dengan Fe 3 % masuk…", ["2850.00.00", "7202.99.00", "3824.99", "7202.29.00"], "EN 72.02 pengecualian (a): kalsium silisida dengan besi kurang dari 4 % → Bab 28 (pos 28.50)."],
@@ -1147,16 +1147,16 @@
     ["Paduan Fe-Si-Mn dengan Mn 66 % dan Si 17 % masuk…", ["7202.30.00", "7202.11.00", "7202.29.00", "7202.99.00"], "Terner fero-silikon-mangan → 7202.30.00 (Catatan Subpos 2)."],
     ["FeCr karbon tinggi yang juga mengandung Si 9 % diklasifikasikan…", ["7202.50.00 (fero-silikon-kromium)", "7202.41.00 karena C > 4 %", "7202.99.00", "7202.21.00"], "Si 9 % melewati batas 8 %, sehingga Cr dan Si sama-sama melewati batas → terner Fe-Si-Cr 7202.50 (Catatan Subpos 2)."],
     ["Menurut Catatan Subpos 2 Bab 72, 'unsur lainnya' dihitung sebagai unsur paduan bila…", ["Masing-masing melebihi 10 %", "Totalnya melebihi 10 %", "Masing-masing melebihi 2 %", "Totalnya melebihi 4 %"], "Untuk menentukan biner/terner/kuaterner, unsur lain dihitung hanya bila masing-masing > 10 %."],
-    ["Fero-silikon berbentuk bubuk untuk media berat (dense media) diklasifikasikan…", ["Tetap pos 72.02", "Pos 72.05 sebagai bubuk besi", "Bab 38 sebagai preparat", "Pos 26.19"], "EN 72.02: paduan fero dalam bentuk granul atau bubuk tetap di pos ini."],
+    ["Fero-silikon berbentuk bubuk untuk media berat (dense media) diklasifikasikan…", ["Tetap pos 72.02", "Pos 72.05 sebagai bubuk besi", "Bab 38 sebagai preparat", "Pos 26.19"], "Catatan 1(c) Bab 72 menyebut paduan fero juga dalam bentuk butir atau bubuk, diaglomerasi maupun tidak; EN 72.02 menyebut FeSi media berat secara tegas. Pos 72.05 untuk butir dan bubuk besi pig, besi cermin, besi, atau baja."],
     ["Mangan logam elektrolitik (Mn 99,7 %, Fe < 4 %) masuk…", ["8111.00.90", "7202.19.00", "7202.11.00", "2602.00.00"], "Fe < 4 % → bukan paduan fero; mangan dan barangnya → 81.11, bentuk tidak ditempa 8111.00.90 di BTKI."],
     ["Silikon logam dengan Si 98,8 % masuk…", ["2804.69.00", "7202.21.00", "2804.61.00", "8112.99"], "Silikon adalah unsur bukan logam di Bab 28; Si < 99,99 % → 2804.69.00."],
     ["Oksida molibdenum (produk kimia) yang dipakai seperti paduan fero di pabrik baja masuk…", ["Bab 28 (pos 28.25)", "7202.70.00", "2613.10.00", "8102.94.00"], "EN 72.02 pengecualian (a): oksida molibdenum keluar dari 72.02 (masuk Bab 28)."],
     ["Feronikel yang dapat ditempa dan tidak dipakai sebagai bahan tambahan diklasifikasikan…", ["Di 72.18–72.29 atau Bab 75", "7202.60.00", "7501.20.00", "7201.50.00"], "EN 72.02 pengecualian (d)."],
     ["Bijih mangan masuk pos…", ["26.02", "72.02", "25.30", "28.20"], "Bijih dan konsentrat mangan → 2602.00.00."],
-    ["Terak dari pembuatan feronikel yang digranulasi dengan air masuk…", ["2618.00.00", "2619.00.00", "2620.99", "6806.20"], "Terak granulasi (pasir terak) dari pembuatan besi atau baja → 26.18; terak bukan granulasi → 26.19."],
-    ["Mikrosilika (silica fume) hasil samping tanur FeSi/Si masuk…", ["2811.22.10", "2505.10.00", "7202.21.00", "2620.99"], "Silikon dioksida (amorf, dari penangkap debu) → subpos 2811.22."],
+    ["Terak dari pembuatan feronikel yang digranulasi dengan air masuk…", ["2618.00.00", "2619.00.00", "2620.99", "6806.20"], "Analisis penyusun: terak peleburan paduan fero diperlakukan sebagai terak pembuatan besi atau baja; terak butiran (pasir terak) → 26.18, terak bukan butiran → 26.19."],
+    ["Mikrosilika (silica fume) hasil samping tanur FeSi/Si masuk…", ["2811.22.10", "2505.10.00", "7202.21.00", "2620.99"], "Analisis penyusun: silikon dioksida amorf dari penangkap debu, dalam bentuk bubuk → 2811.22.10."],
     ["Karbon pada Catatan 1(c) Bab 72…", ["Tidak dihitung sebagai 'unsur lainnya'", "Dihitung jika lebih dari 2 %", "Dihitung bersama silikon", "Menentukan pos 72.02 atau 72.01 sendirian"], "Catatan 1(c) menyebut unsur lain total > 10 % 'tidak termasuk karbon'."],
-    ["Briket silikomangan yang diikat dengan pengikat organik diklasifikasikan…", ["Tetap 7202.30.00", "Pos 38.24", "Pos 27.04", "7202.99.00"], "Paduan fero yang diaglomerasi (briket) tetap di 72.02 sesuai komposisinya."]
+    ["Briket silikomangan yang diikat dengan pengikat organik diklasifikasikan…", ["Tetap 7202.30.00", "Pos 38.24", "Pos 27.04", "7202.99.00"], "Catatan 1(c) Bab 72 mencakup paduan fero yang diaglomerasi; briket tetap di 72.02 sesuai komposisinya."]
   ];
   function genQ(kind) {
     if (kind === "hs") {
